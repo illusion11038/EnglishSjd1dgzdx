@@ -1,0 +1,2816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语短文备考精读工作台（8篇合集）</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-muted: #f0f2f5;
+    --surface-accent: #eaf2ff;
+    --border: #e1e5eb;
+    --border-strong: #c8cfd8;
+    --text: #1c2128;
+    --text-secondary: #57606a;
+    --text-muted: #76808c;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: #dbeafe;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --hl-bg: #fff3bf;
+    --hl-text: #7c4a03;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+    --radius: 14px;
+    --radius-sm: 9px;
+    --sidebar-w: 290px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f1318;
+    --surface: #171c24;
+    --surface-muted: #1f2631;
+    --surface-accent: #18294a;
+    --border: #2b3340;
+    --border-strong: #3d4859;
+    --text: #e6edf3;
+    --text-secondary: #9aa6b2;
+    --text-muted: #768390;
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --accent-soft: #1e3a5f;
+    --success: #4ade80;
+    --success-bg: #143322;
+    --warn: #fbbf24;
+    --warn-bg: #3b2a10;
+    --danger: #f87171;
+    --danger-bg: #3d1818;
+    --hl-bg: #3f3112;
+    --hl-text: #fde68a;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, textarea, select {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+
+  .app {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 40;
+    transition: transform 0.25s ease;
+  }
+
+  .sidebar-header {
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .brand-title { font-size: 15px; font-weight: 700; line-height: 1.25; }
+  .brand-sub { font-size: 12px; color: var(--text-secondary); }
+
+  .progress-wrap { margin-top: 8px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 7px;
+    background: var(--surface-muted);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--success);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  .sidebar-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-soft { background: var(--surface-muted); color: var(--text); border-color: var(--border); }
+  .btn-soft:hover { border-color: var(--border-strong); background: var(--surface-accent); color: var(--accent); }
+  .btn-active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  .btn-success { background: var(--success-bg); color: var(--success); border-color: var(--success); }
+  .btn-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+
+  .passage-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 10px 20px;
+  }
+
+  .nav-item {
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 4px;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .nav-item:hover { background: var(--surface-muted); }
+  .nav-item.active {
+    background: var(--surface-accent);
+    border-color: var(--accent);
+  }
+  .nav-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .nav-item-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.4px;
+  }
+  .nav-item.active .nav-item-num { color: var(--accent); }
+  .nav-item-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.35;
+  }
+  .nav-item-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--text-secondary);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .badge-new { background: var(--surface-muted); color: var(--text-muted); }
+  .badge-review { background: var(--warn-bg); color: var(--warn); }
+  .badge-mastered { background: var(--success-bg); color: var(--success); }
+  .badge-tag { background: var(--accent-soft); color: var(--accent); }
+
+  /* Main Area */
+  .main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .topbar-left, .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .mobile-menu-btn { display: none; }
+
+  .content {
+    max-width: 920px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+  }
+
+  /* Article Header */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+
+  .article-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .article-title {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 6px 0 4px;
+  }
+  .article-en-title {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+  .article-tags {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .status-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { background: var(--surface-muted); color: var(--text); }
+  .tab-btn.active { background: var(--accent); color: #fff; }
+
+  /* Reading Toolbar */
+  .reading-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .speed-select {
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 4px 8px;
+    font-size: 12px;
+    color: var(--text);
+  }
+
+  /* SVG Diagram Container */
+  .diagram-box {
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 12px 10px;
+    margin-bottom: 18px;
+    overflow-x: auto;
+  }
+  .diagram-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding: 0 6px;
+  }
+  .diagram-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.3px;
+  }
+  .diagram-box svg {
+    width: 100%;
+    height: auto;
+    min-width: 520px;
+    display: block;
+  }
+
+  /* SVG Theme Variables */
+  .d-node-step { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; }
+  .d-node-store { fill: var(--surface-muted); stroke: var(--border-strong); stroke-width: 1.1; }
+  .d-node-focal { fill: var(--surface-accent); stroke: var(--accent); stroke-width: 1.4; }
+  .d-edge { fill: none; stroke: var(--text-secondary); stroke-width: 1.4; stroke-dasharray: 0 4; stroke-linecap: round; }
+  .d-caret { fill: none; stroke: var(--text-secondary); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .d-t1 { font-size: 14.5px; fill: var(--text); font-weight: 600; }
+  .d-t4 { font-size: 12.5px; fill: var(--text-secondary); font-weight: 400; }
+  .d-pill { fill: var(--surface); stroke: var(--border); stroke-width: 1; }
+
+  /* Paragraphs */
+  .para-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    background: var(--surface);
+    transition: border-color 0.15s;
+  }
+  .para-card:hover { border-color: var(--border-strong); }
+  .para-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .para-index {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  .para-en {
+    font-size: 16.5px;
+    line-height: 1.85;
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", "PingFang SC", serif;
+  }
+  .para-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .trans-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: var(--surface-accent);
+    transition: all 0.15s;
+  }
+  .trans-toggle:hover { background: var(--accent-soft); }
+  .trans-toggle .chevron {
+    display: inline-block;
+    transition: transform 0.2s ease;
+    font-size: 11px;
+  }
+  .trans-toggle.open .chevron { transform: rotate(90deg); }
+
+  .para-zh {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: var(--surface-muted);
+    border-left: 3px solid var(--accent);
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--text);
+    display: none;
+  }
+  .para-zh.open { display: block; animation: fadeIn 0.18s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Inline Highlighted Vocabulary */
+  .kw {
+    background: var(--hl-bg);
+    color: var(--hl-text);
+    padding: 1px 4px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: Georgia, "Times New Roman", serif;
+    transition: opacity 0.15s;
+  }
+  .kw:hover { opacity: 0.85; text-decoration: underline; }
+  .hide-vocab .kw {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    cursor: text;
+    text-decoration: none;
+  }
+
+  /* Vocab Popover Toast */
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text);
+    color: var(--surface);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 100;
+    max-width: 90vw;
+    text-align: center;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Vocab Grid */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+  }
+  .vocab-card {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 14px;
+    background: var(--surface);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    min-height: 92px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+  }
+  .vocab-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .vocab-card.revealed { background: var(--surface-accent); border-color: var(--accent); }
+  .vocab-word { font-size: 15.5px; font-weight: 700; color: var(--text); }
+  .vocab-pos { font-size: 11.5px; color: var(--text-muted); }
+  .vocab-zh { font-size: 13.5px; color: var(--accent); font-weight: 600; }
+  .vocab-hint { font-size: 12px; color: var(--text-muted); }
+  .vocab-src { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Quiz */
+  .quiz-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    background: var(--surface);
+  }
+  .quiz-q {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .quiz-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .quiz-opt {
+    text-align: left;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-muted);
+    font-size: 14px;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-accent); }
+  .quiz-opt.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); font-weight: 600; }
+  .quiz-opt.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+  .quiz-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--surface-muted);
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* Notes */
+  .note-area {
+    width: 100%;
+    min-height: 120px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+    resize: vertical;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .note-area:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+
+  /* Prev/Next Footer */
+  .article-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+  }
+
+  /* Search input */
+  .search-input {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-muted);
+    font-size: 13.5px;
+    width: 260px;
+    max-width: 100%;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+
+  /* Modal Overlay for Mobile Sidebar */
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 35;
+  }
+  .overlay.show { display: block; }
+
+  @media (max-width: 860px) {
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      transform: translateX(-100%);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .mobile-menu-btn { display: inline-flex; }
+    .content { padding: 16px 14px 56px; }
+    .card { padding: 16px; }
+    .para-en { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">EN</div>
+        <div>
+          <div class="brand-title">英语短文精读工作台</div>
+          <div class="brand-sub">共 8 篇 · 考前随机抽测备考</div>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>掌握进度</span>
+          <span id="progressText">0 / 8 已掌握</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-actions">
+      <button class="btn btn-primary" id="randomBtn" title="模拟考试随机抽取一篇">🎲 随机抽考</button>
+      <button class="btn btn-soft" id="allVocabBtn">📚 词汇总表</button>
+    </div>
+
+    <nav class="passage-list" id="passageList"></nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn btn-soft mobile-menu-btn" id="menuBtn">☰ 短文列表</button>
+        <span id="topbarTitle" style="font-size:14px;font-weight:700;"></span>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-soft btn-sm" id="examModeBtn">🎯 考场盲测模式</button>
+        <button class="btn btn-soft btn-sm" id="themeBtn">🌙 深色</button>
+      </div>
+    </header>
+
+    <div class="content" id="mainContent"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PASSAGES = [
+  {
+    id: 1,
+    num: "01",
+    title: "酸雨与恐龙灭绝",
+    enTitle: "Acid Rain & the Extinction of Dinosaurs",
+    tag: "科普",
+    words: 285,
+    summary: "麻省理工学者提出高速冰质流星撞击产生强酸雨致恐龙灭绝，对比火山喷发说，并提出检查原始岩层金属的验证方法。",
+    svg: `<svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="c1" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">
+          <path class="d-caret" d="M 3 1.2 L 7.5 5 L 3 8.8"/>
+        </marker>
+      </defs>
+      <rect class="d-node-step" x="20" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="108" y="52" text-anchor="middle" dominant-baseline="central">冰质流星撞击</text>
+      <text class="d-t4" x="108" y="75" text-anchor="middle" dominant-baseline="central">65 km/s · 1.25亿亿kg</text>
+      <line class="d-edge" x1="204" y1="62" x2="244" y2="62" marker-end="url(#c1)"/>
+      <rect class="d-node-store" x="252" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="340" y="52" text-anchor="middle" dominant-baseline="central">加热大气层</text>
+      <text class="d-t4" x="340" y="75" text-anchor="middle" dominant-baseline="central">生成大量氮氧化物</text>
+      <line class="d-edge" x1="436" y1="62" x2="476" y2="62" marker-end="url(#c1)"/>
+      <rect class="d-node-focal" x="484" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="572" y="52" text-anchor="middle" dominant-baseline="central">全球强酸雨</text>
+      <text class="d-t4" x="572" y="75" text-anchor="middle" dominant-baseline="central">白垩纪末恐龙灭绝</text>
+      <path class="d-edge" d="M 108 108 L 108 134 Q 108 150 124 150 L 140 150" marker-end="url(#c1)"/>
+      <rect class="d-pill" x="62" y="114" width="92" height="20" rx="10"/>
+      <text class="d-t4" x="108" y="124" text-anchor="middle" dominant-baseline="central">条件改变</text>
+      <rect class="d-node-store" x="148" y="146" width="212" height="76" rx="16"/>
+      <text class="d-t1" x="254" y="174" text-anchor="middle" dominant-baseline="central">速度更慢 / 偏岩石质</text>
+      <text class="d-t4" x="254" y="197" text-anchor="middle" dominant-baseline="central">仅限小范围 · 全球影响弱</text>
+      <rect class="d-node-store" x="416" y="146" width="244" height="76" rx="16"/>
+      <text class="d-t1" x="538" y="174" text-anchor="middle" dominant-baseline="central">替代观点：火山喷发</text>
+      <text class="d-t4" x="538" y="197" text-anchor="middle" dominant-baseline="central">持续时间超过一万年</text>
+      <path class="d-edge" d="M 572 138 L 572 108" marker-end="url(#c1)"/>
+      <rect class="d-pill" x="518" y="116" width="108" height="20" rx="10"/>
+      <text class="d-t4" x="572" y="126" text-anchor="middle" dominant-baseline="central">也能产酸雨</text>
+    </svg>`,
+    paragraphs: [
+      {
+        en: "The latest development in the debate amongst scientists about what killed the prehistoric dinosaurs is the suggestion that acid rain was the cause. Two geologists from the Massachusetts Institute of Technology suggest that a large meteor hitting the earth at 65 kilometers per second would have led to strongly acid rain falling all over the world.",
+        zh: "科学家们关于史前恐龙灭绝原因的争论有了最新进展：有观点认为酸雨是导致恐龙灭绝的元凶。来自麻省理工学院的两位地质学家提出，一颗大型流星以每秒65公里的速度撞击地球，会导致全球范围内降下强酸雨。"
+      },
+      {
+        en: "The two geologists, Ronald Prinn and Bruce Fegley calculate that if an ice-rich meteor weighing 12.5 million billion kilograms, hit the Earth, it would heat the atmosphere enough to produce huge amounts of nitrogen oxides. This would result, they say, in strongly acid rain around the world. If the meteor were traveling more slowly, or if it were more rock-like in structure, this strongly acid rain would be limited to a small area so that the world effect would be much less important. However, other groups of researchers have suggested that volcanoes, rather than meteors, could have produced these heavy doses of acid rain, but over a much longer period — over 10,000 years.",
+        zh: "这两位地质学家——罗纳德·普林（Ronald Prinn）和布鲁斯·费格利（Bruce Fegley）——经过计算认为，如果一颗富含冰块、重达1.25亿亿千克的流星撞击地球，它产生的热量足以使大气层升温并生成大量氮氧化物。他们表示，这将在全球范围内引发强酸雨。如果这颗流星的飞行速度更慢，或者其结构更偏向岩石质，那么强酸雨的影响就会局限在小范围内，对全球的影响也会小得多。然而，其他研究团队提出，造成如此大剂量酸雨的可能是火山而非流星，且这一过程持续的时间要长得多——超过一万年。"
+      },
+      {
+        en: "Prinn and Fegley believe that their theory matches the pattern of animal and plant life at the end of the Cretaceous era 65 million years ago. It is well known from studying rock formations that it was at this time that dinosaurs and many other groups of prehistoric animals died out. Prinn and Fegley suggest one way in which their theory might be tested. Rock layers which have remained undisturbed since the Cretaceous era could be examined to see if they show any sign of the effects of very large amounts of acid rain on metals which do not dissolve in water such as iron and lead. Such undisturbed rock layers are, however, very rare.",
+        zh: "普林和费格利认为，他们的理论与6500万年前白垩纪末期动植物的演化规律相吻合。通过对岩石构造的研究，人们早已得知恐龙以及许多其他史前动物类群正是在这一时期灭绝的。普林和费格利还提出了一种验证该理论的方法：可以检查自白垩纪以来一直保持原始状态、未受扰动的岩石层，看看铁和铅等不溶于水的金属上是否留有受大量酸雨侵蚀的迹象。不过，这类未受扰动的岩石层非常罕见。"
+      }
+    ],
+    vocab: [
+      { word: "prehistoric", pos: "adj.", zh: "史前的" },
+      { word: "acid rain", pos: "n.", zh: "酸雨" },
+      { word: "geologists", pos: "n.", zh: "地质学家" },
+      { word: "meteor", pos: "n.", zh: "流星" },
+      { word: "nitrogen oxides", pos: "n.", zh: "氮氧化物" },
+      { word: "volcanoes", pos: "n.", zh: "火山" },
+      { word: "doses", pos: "n.", zh: "剂量" },
+      { word: "Cretaceous era", pos: "n.", zh: "白垩纪" },
+      { word: "undisturbed", pos: "adj.", zh: "未受扰动的；原始状态的" },
+      { word: "dissolve", pos: "v.", zh: "溶解" }
+    ],
+    quiz: [
+      {
+            "q": "1. What do scientists know about prehistoric dinosaurs?",
+            "opts": [
+                  "A. They were killed by one vast volcanic explosion.",
+                  "B. They lived on the earth for about 10,000 years.",
+                  "C. They could not coexist with other animals.",
+                  "D. They died out 65 million years ago."
+            ],
+            "ans": 3,
+            "exp": "【出处：Paragraph 3】\"at the end of the Cretaceous era 65 million years ago... it was at this time that dinosaurs and many other groups of prehistoric animals died out.\""
+      },
+      {
+            "q": "2. What do Prinn and Fegley think would happen if a large ice-rich meteor hit the earth at great speed?",
+            "opts": [
+                  "A. A huge volcano would be formed.",
+                  "B. 12.5 million billion kilograms of nitrogen oxides would be produced.",
+                  "C. Strongly acid rain would result all over the world.",
+                  "D. The heat would kill all living things in the area."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 1 & 2】\"a large meteor hitting the earth at 65 kilometers per second would have led to strongly acid rain falling all over the world.\""
+      },
+      {
+            "q": "3. Prinn and Fegley think that if a rocky meteor hit the earth it would ______.",
+            "opts": [
+                  "A. have little effect on things living nearby",
+                  "B. have very long-lasting effects",
+                  "C. take a long time to have any effect",
+                  "D. not have any important world-wide effect"
+            ],
+            "ans": 3,
+            "exp": "【出处：Paragraph 2】\"if it were more rock-like in structure, this strongly acid rain would be limited to a small area so that the world effect would be much less important.\""
+      },
+      {
+            "q": "4. Prinn and Fegley suggest that scientists check their theory by examining rock layers for ______.",
+            "opts": [
+                  "A. signs of the effect of acid rain on metals",
+                  "B. the preserved bones of dinosaurs and other animals",
+                  "C. evidence of high water levels in prehistoric times",
+                  "D. ash left by ancient volcanic explosions"
+            ],
+            "ans": 0,
+            "exp": "【出处：Paragraph 3】\"to see if they show any sign of the effects of very large amounts of acid rain on metals which do not dissolve in water such as iron and lead.\""
+      },
+      {
+            "q": "5. Where did the two geologists Prinn and Fegley work?",
+            "opts": [
+                  "A. Harvard University.",
+                  "B. Stanford University.",
+                  "C. Massachusetts Institute of Technology.",
+                  "D. Oxford University."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 1】\"Two geologists from the Massachusetts Institute of Technology suggest that...\""
+      },
+      {
+            "q": "6. What chemical substance would be produced in huge amounts when the meteor heated the atmosphere?",
+            "opts": [
+                  "A. Carbon dioxide.",
+                  "B. Nitrogen oxides.",
+                  "C. Oxygen.",
+                  "D. Liquid iron."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 2】\"it would heat the atmosphere enough to produce huge amounts of nitrogen oxides.\""
+      },
+      {
+            "q": "7. How fast was the large meteor traveling in Prinn and Fegley's model?",
+            "opts": [
+                  "A. 6.5 kilometers per second.",
+                  "B. 65 kilometers per hour.",
+                  "C. 65 kilometers per second.",
+                  "D. 650 kilometers per minute."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 1】\"a large meteor hitting the earth at 65 kilometers per second...\""
+      },
+      {
+            "q": "8. What alternative cause of heavy acid rain did other researchers suggest?",
+            "opts": [
+                  "A. Giant earthquakes.",
+                  "B. Volcanoes.",
+                  "C. Ocean floods.",
+                  "D. Melting glaciers."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 2】\"other groups of researchers have suggested that volcanoes, rather than meteors, could have produced these heavy doses of acid rain\""
+      },
+      {
+            "q": "9. Over what period of time would volcanoes have produced those heavy doses of acid rain?",
+            "opts": [
+                  "A. A single day.",
+                  "B. Around 100 years.",
+                  "C. Less than 1,000 years.",
+                  "D. Over 10,000 years."
+            ],
+            "ans": 3,
+            "exp": "【出处：Paragraph 2】\"but over a much longer period — over 10,000 years.\""
+      },
+      {
+            "q": "10. Why is it difficult to test Prinn and Fegley's theory using rock layers?",
+            "opts": [
+                  "A. Iron and lead dissolve easily in water.",
+                  "B. Rock layers cannot be dated accurately.",
+                  "C. Undisturbed rock layers from the Cretaceous era are very rare.",
+                  "D. Dinosaurs left no rock formations behind."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 3】\"Such undisturbed rock layers are, however, very rare.\""
+      }
+]
+  },
+  {
+    id: 2,
+    num: "02",
+    title: "计算机黑客与网络安全",
+    enTitle: "Computer Hackers & National Security",
+    tag: "科技",
+    words: 384,
+    summary: "梳理黑客从学生免费打长途电话的游戏，逐步演变为篡改记录、入侵商业系统，直至1988年阿帕网事件与国家安全威胁的过程。",
+    svg: `<svg viewBox="0 0 680 264" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="c2" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">
+          <path class="d-caret" d="M 3 1.2 L 7.5 5 L 3 8.8"/>
+        </marker>
+      </defs>
+      <rect class="d-node-step" x="20" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="108" y="52" text-anchor="middle" dominant-baseline="central">起步：学生游戏</text>
+      <text class="d-t4" x="108" y="75" text-anchor="middle" dominant-baseline="central">侵入电话网打免费长途</text>
+      <line class="d-edge" x1="204" y1="62" x2="244" y2="62" marker-end="url(#c2)"/>
+      <rect class="d-node-store" x="252" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="340" y="52" text-anchor="middle" dominant-baseline="central">升级：个人与商业</text>
+      <text class="d-t4" x="340" y="75" text-anchor="middle" dominant-baseline="central">篡改记录 · 侵入银行航空</text>
+      <line class="d-edge" x1="436" y1="62" x2="476" y2="62" marker-end="url(#c2)"/>
+      <rect class="d-node-focal" x="484" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="572" y="52" text-anchor="middle" dominant-baseline="central">危机：国防安全</text>
+      <text class="d-t4" x="572" y="75" text-anchor="middle" dominant-baseline="central">电话线联网 · 易受攻击</text>
+      <path class="d-edge" d="M 572 108 L 572 116 Q 572 132 556 132 L 124 132 Q 108 132 108 148 L 108 156" marker-end="url(#c2)"/>
+      <rect class="d-node-focal" x="20" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="108" y="192" text-anchor="middle" dominant-baseline="central">1988 阿帕网事件</text>
+      <text class="d-t4" x="108" y="215" text-anchor="middle" dominant-baseline="central">复制程序 · 政府关网</text>
+      <line class="d-edge" x1="204" y1="202" x2="244" y2="202" marker-end="url(#c2)"/>
+      <rect class="d-node-store" x="252" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="340" y="192" text-anchor="middle" dominant-baseline="central">引发关注与应对</text>
+      <text class="d-t4" x="340" y="215" text-anchor="middle" dominant-baseline="central">企业聘请专家防护</text>
+      <line class="d-edge" x1="436" y1="202" x2="476" y2="202" marker-end="url(#c2)"/>
+      <rect class="d-node-step" x="484" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="572" y="192" text-anchor="middle" dominant-baseline="central">未来对抗与担忧</text>
+      <text class="d-t4" x="572" y="215" text-anchor="middle" dominant-baseline="central">顶尖人才防黑客间谍</text>
+    </svg>`,
+    paragraphs: [
+      {
+        en: "It began as a game: High school and college students studying computer technology figured out they could use personal computers to break into telephone company computers and make free, long-distance telephone calls. These young computer wizards soon gained the nickname “hackers”.",
+        zh: "一切始于一场游戏：学习计算机技术的高中生和大学生想出办法，可以用个人电脑闯入电话公司的计算机系统，从而免费拨打长途电话。这些年轻的计算机奇才很快就获得了“黑客”这个绰号。"
+      },
+      {
+        en: "Police put the collar on a few hackers, but many went on to even more complex hacking. One hacker was arrested for making illegal telephone calls and later used a jailhouse phone to change a police officer’s credit records to get back at the officer for arresting him. The hacker also used a computer to alter his college records to give himself better grades.",
+        zh: "警方拘留了少数几名黑客，但许多人仍继续进行更复杂的黑客活动。一名黑客因非法打电话被捕，后来竟利用监狱电话篡改了一名警官的信用记录，以此报复逮捕他的警官。这名黑客还曾用电脑修改自己的大学成绩记录，好让自己拿到更高的分数。"
+      },
+      {
+        en: "As hackers gained experience, they began invading computers at banks, airlines and other businesses. In one scheme a hacker instructed an airline’s computer to give him free airplane tickets.",
+        zh: "随着经验的积累，黑客们开始侵入银行、航空公司和其他企业的计算机。在其中一起骗局里，一名黑客指令航空公司的电脑为他提供免费机票。"
+      },
+      {
+        en: "The U.S. government is worried that hackers may break into its sophisticated networks of defense computers. The government’s classified secrets are vulnerable because thousands of government computers are connected by telephone lines that hackers can tap into.",
+        zh: "美国政府担心黑客可能会闯入其复杂的国防计算机网络。政府的机密信息非常易受攻击，因为数以千计的政府计算机都通过电话线相连，黑客可以借此潜入。"
+      },
+      {
+        en: "In November 1988, a college student tapped into a non-classified U.S. Defense Department computer network called Arpanet. The hacker injected a computer program that left copies of itself throughout Arpanet. Some hackers use viruses to destroy all the data in a computer. But in this case, government officials shut down the network before the program reached every computer in the system. Shutting down the system angered many researchers who were using the computers. The hacker turned himself in to the police and told them how to get his program out of the computer system. He was charged with a crime.",
+        zh: "1988年11月，一名大学生闯入了一个名为阿帕网的非机密美国国防部计算机网络。这名黑客输入了一个会在整个阿帕网中不断自我复制的计算机程序。有些黑客会利用病毒摧毁计算机中的所有数据；但在这起事件中，政府官员在该程序感染系统中的每一台计算机之前关闭了网络。关闭系统激怒了许多正在使用这些计算机的研究人员。这名黑客随后向警方自首，并告诉他们如何将该程序从计算机系统中清除。他因此被控犯罪。"
+      },
+      {
+        en: "The incident put the spotlight on computer hacking in the United States. Many companies have hired experts to protect their computers from hackers, and many computer experts now advise companies on how to protect their computers.",
+        zh: "这起事件引起了全美对计算机黑客行为的关注。许多公司开始雇佣专家来保护自己的计算机免受黑客侵害，如今也有不少计算机专家专门为企业提供计算机安全防护建议。"
+      },
+      {
+        en: "The U.S. government believes foreign governments have hired hackers to try to break into top-secret defense computers. It fears a hacker could inject a virus into military computers that would erase all the data during a war.",
+        zh: "美国政府认为，外国政府已经雇佣了黑客，企图闯入绝密的国防计算机系统。政府担心，黑客可能会在战争期间向军用计算机注入病毒，从而抹除所有数据。"
+      },
+      {
+        en: "Experts disagree over whether a computer network can ever be safe from hacking. But in the future, some of the most brilliant minds in the U.S. will be working to frustrate the efforts of computer hackers and spies.",
+        zh: "专家们对于计算机网络能否彻底防范黑客攻击存在分歧。但在未来，美国一些最顶尖的人才将致力于挫败计算机黑客和间谍的行动。"
+      }
+    ],
+    vocab: [
+      { word: "figured out", pos: "phr.", zh: "想出来；弄明白" },
+      { word: "break into", pos: "phr.", zh: "闯入；非法侵入" },
+      { word: "put the collar on", pos: "phr.", zh: "拘留；逮捕" },
+      { word: "get back at", pos: "phr.", zh: "报复" },
+      { word: "sophisticated", pos: "adj.", zh: "复杂的；精密的" },
+      { word: "classified", pos: "adj.", zh: "机密的" },
+      { word: "vulnerable", pos: "adj.", zh: "易受攻击的" },
+      { word: "tap into", pos: "phr.", zh: "进入；接入" },
+      { word: "turned himself in", pos: "phr.", zh: "自首" },
+      { word: "put the spotlight on", pos: "phr.", zh: "引起关注" },
+      { word: "frustrate", pos: "v.", zh: "挫败；阻挠" }
+    ],
+    quiz: [
+      {
+            "q": "1. The main idea of the article is ______.",
+            "opts": [
+                  "A. computer hackers only want to make free long-distance telephone calls",
+                  "B. the U.S. government wants to hire computer hackers to spy on the Russians",
+                  "C. computer hackers are a threat to businesses and national security",
+                  "D. many companies have hired experts to protect their computers from hackers who carry viruses"
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraphs 3, 4 & 7】The passage progresses from hacking banks and airlines to threatening U.S. defense computers and national security."
+      },
+      {
+            "q": "2. A computer “virus” is so called because it ______.",
+            "opts": [
+                  "A. makes a computer cough and throw up",
+                  "B. spreads from one computer to other computers",
+                  "C. can erase a person’s doctor bills",
+                  "D. requires regular visits to a doctor"
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 5】\"The hacker injected a computer program that left copies of itself throughout Arpanet.\""
+      },
+      {
+            "q": "3. A hacker can be dangerous because ______.",
+            "opts": [
+                  "A. he knows how to make free long-distance telephone calls",
+                  "B. vital information is stored in computers, and a hacker knows how to change or erase the information",
+                  "C. once in jail, he can use a telephone to operate his computer",
+                  "D. a hacker who steals a free airplane ticket might deprive a doctor of that seat on the airplane"
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraphs 2, 5 & 7】Hackers can alter credit/college records, destroy data with viruses, or erase military computer data."
+      },
+      {
+            "q": "4. The U.S. government computers are vulnerable to hacking because ______.",
+            "opts": [
+                  "A. the government always pays its telephone bills on time",
+                  "B. the Russians know what’s in the U.S. computers",
+                  "C. viruses attack only government computers",
+                  "D. many government computers are connected by telephone lines"
+            ],
+            "ans": 3,
+            "exp": "【出处：Paragraph 4】\"thousands of government computers are connected by telephone lines that hackers can tap into.\""
+      },
+      {
+            "q": "5. What will happen in the future?",
+            "opts": [
+                  "A. Some of the most brilliant minds in the U.S. will try to stop computer hackers and spies.",
+                  "B. Hackers will begin invading computers at banks, airlines and other businesses.",
+                  "C. Many computer hackers will be arrested for making free telephone calls.",
+                  "D. Some computer hackers will turn themselves in to the police."
+            ],
+            "ans": 0,
+            "exp": "【出处：Paragraph 8】\"in the future, some of the most brilliant minds in the U.S. will be working to frustrate the efforts of computer hackers and spies.\""
+      },
+      {
+            "q": "6. How did computer hacking originally begin?",
+            "opts": [
+                  "A. As a military project during a war.",
+                  "B. As a game among students making free long-distance phone calls.",
+                  "C. As a way for banks to share data.",
+                  "D. As an airline ticket discount program."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 1】\"It began as a game: High school and college students studying computer technology figured out they could use personal computers to break into telephone company computers and make free, long-distance telephone calls.\""
+      },
+      {
+            "q": "7. Why did one arrested hacker use a jailhouse phone to change a police officer's credit records?",
+            "opts": [
+                  "A. To earn extra money in prison.",
+                  "B. To test a new telephone network.",
+                  "C. To get back at the officer for arresting him.",
+                  "D. To help the officer apply for a loan."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 2】\"used a jailhouse phone to change a police officer’s credit records to get back at the officer for arresting him.\""
+      },
+      {
+            "q": "8. When did a college student tap into the Arpanet network?",
+            "opts": [
+                  "A. November 1978.",
+                  "B. November 1988.",
+                  "C. January 1990.",
+                  "D. May 1998."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 5】\"In November 1988, a college student tapped into a non-classified U.S. Defense Department computer network called Arpanet.\""
+      },
+      {
+            "q": "9. What angered many researchers during the 1988 Arpanet incident?",
+            "opts": [
+                  "A. Their college grades were lowered.",
+                  "B. The government shut down the network system.",
+                  "C. They had to pay for free airplane tickets.",
+                  "D. The police refused to arrest the hacker."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 5】\"Shutting down the system angered many researchers who were using the computers.\""
+      },
+      {
+            "q": "10. What happened to the college student who attacked Arpanet?",
+            "opts": [
+                  "A. He escaped to a foreign country.",
+                  "B. He was hired immediately by an airline.",
+                  "C. He turned himself in to the police and was charged with a crime.",
+                  "D. He destroyed every single computer in the U.S. Defense Department."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 5】\"The hacker turned himself in to the police and told them how to get his program out of the computer system. He was charged with a crime.\""
+      }
+]
+  },
+  {
+    id: 3,
+    num: "03",
+    title: "拉斐尔与体能奖",
+    enTitle: "Raphael & the Physical Fitness Award",
+    tag: "励志",
+    words: 235,
+    summary: "拉斐尔出身贫寒但自律坚毅，怀揣创办大型企业的梦想，坚持锻炼饮食管理，在英国障碍赛上专注通关并视之为新起点。",
+    svg: `<svg viewBox="0 0 680 264" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="c3" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">
+          <path class="d-caret" d="M 3 1.2 L 7.5 5 L 3 8.8"/>
+        </marker>
+      </defs>
+      <rect class="d-node-step" x="20" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="108" y="52" text-anchor="middle" dominant-baseline="central">家庭背景与价值观</text>
+      <text class="d-t4" x="108" y="75" text-anchor="middle" dominant-baseline="central">贫寒 · 勤奋与好品格</text>
+      <line class="d-edge" x1="204" y1="62" x2="244" y2="62" marker-end="url(#c3)"/>
+      <rect class="d-node-store" x="252" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="340" y="52" text-anchor="middle" dominant-baseline="central">远大梦想与认知</text>
+      <text class="d-t4" x="340" y="75" text-anchor="middle" dominant-baseline="central">创办大企业 · 健康打底</text>
+      <line class="d-edge" x1="436" y1="62" x2="476" y2="62" marker-end="url(#c3)"/>
+      <rect class="d-node-store" x="484" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="572" y="52" text-anchor="middle" dominant-baseline="central">日常自律与训练</text>
+      <text class="d-t4" x="572" y="75" text-anchor="middle" dominant-baseline="central">少甜食 · 坚持每天锻炼</text>
+      <path class="d-edge" d="M 572 108 L 572 116 Q 572 132 556 132 L 124 132 Q 108 132 108 148 L 108 156" marker-end="url(#c3)"/>
+      <rect class="d-node-focal" x="20" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="108" y="192" text-anchor="middle" dominant-baseline="central">比赛目标</text>
+      <text class="d-t4" x="108" y="215" text-anchor="middle" dominant-baseline="central">已获美国奖 · 冲英国奖</text>
+      <line class="d-edge" x1="204" y1="202" x2="244" y2="202" marker-end="url(#c3)"/>
+      <rect class="d-node-focal" x="252" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="340" y="192" text-anchor="middle" dominant-baseline="central">障碍赛闯关</text>
+      <text class="d-t4" x="340" y="215" text-anchor="middle" dominant-baseline="central">钻隧道 · 抛杂念全专注</text>
+      <line class="d-edge" x1="436" y1="202" x2="476" y2="202" marker-end="url(#c3)"/>
+      <rect class="d-node-step" x="484" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="572" y="192" text-anchor="middle" dominant-baseline="central">达成与展望</text>
+      <text class="d-t4" x="572" y="215" text-anchor="middle" dominant-baseline="central">优异成绩 · 仅是开始</text>
+    </svg>`,
+    paragraphs: [
+      {
+        en: "It would be a test of endurance. Raphael had to run a swift race over a massive obstacle course to qualify for the monarchy’s physical fitness award. He had already travelled to America to earn the Presidential Fitness Award, but he wanted to win it in his home country of England.",
+        zh: "这将是一场耐力的考验。拉斐尔（Raphael）必须在一个庞大的障碍赛道上快速奔跑，才有资格获得君主制颁发的体能奖。他此前已经前往美国赢得了“总统体能奖”，但他希望在自己的祖国英格兰也赢得这项荣誉。"
+      },
+      {
+        en: "Raphael had been born into poverty, but his parents were swift to reinforce values of hard work and good character. As he got older, he worked hard at growing both physically and mentally. He dreamed of someday being the owner of a business that would be a massive enterprise. He knew that being healthy would be a good start for future success. So, right now, he worked hard to be strong and physically fit. He ate well, usually avoiding desserts except for an occasional ice cream cone. He often ran on a large expanse of hilly land outside the city and would exercise daily even if he felt too sluggish to do so.",
+        zh: "拉斐尔出生在贫困家庭，但父母很快便向他灌输了勤奋努力和品格优良的价值观。随着年龄的增长，他在体魄和心智两方面都刻苦锻炼。他梦想有一天能拥有一家大型企业。他深知拥有健康的身体是未来成功的好开端。因此，眼下他努力锻炼，让自己变得强壮、健康。他注意饮食，平时尽量避免吃甜食，只是偶尔吃一个蛋卷冰淇淋。他经常在城外一大片丘陵地带的山坡上跑步，即使有时觉得懒散不想动，也会坚持每天锻炼。"
+      },
+      {
+        en: "As he crept through a tunnel, the first of the obstacles for the challenging course, he released his wandering thoughts and concentrated on the task at hand. Working hard, he passed the test in an impressive time, meeting all the requirements. Happily, he sat down to rest and catch his breath, proud of what his hard work had accomplished. But with his big dreams, he knew this was just the beginning.",
+        zh: "当他匍匐穿过隧道——这条充满挑战的赛道上的第一个障碍时，他抛开了杂念，全神贯注于眼前的任务。凭着不懈的努力，他以令人印象深刻的成绩通过了测试，达到了所有要求。他开心地坐下来休息、喘口气，为自己的付出所取得的成果感到自豪。但怀揣着远大的梦想，他知道这仅仅是个开始。"
+      }
+    ],
+    vocab: [
+      { word: "endurance", pos: "n.", zh: "耐力；耐久力" },
+      { word: "monarchy", pos: "n.", zh: "君主制" },
+      { word: "enterprise", pos: "n.", zh: "企业；事业" },
+      { word: "desserts", pos: "n.", zh: "甜食" },
+      { word: "sluggish", pos: "adj.", zh: "懒散的；行动迟缓的" },
+      { word: "perseverant", pos: "adj.", zh: "持之以恒的；坚持不懈的" },
+      { word: "ambitious", pos: "adj.", zh: "有抱负的；有雄心的" }
+    ],
+    quiz: [
+      {
+            "q": "1. What was Raphael doing?",
+            "opts": [
+                  "A. He was at home thinking about his future.",
+                  "B. He was competing for the Presidential Fitness Award.",
+                  "C. He was competing for the monarchy’s physical fitness award.",
+                  "D. He was preparing for the monarchy’s physical fitness award."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 1 & 3】\"qualify for the monarchy’s physical fitness award... As he crept through a tunnel, the first of the obstacles...\""
+      },
+      {
+            "q": "2. What was considered most important in Raphael’s family?",
+            "opts": [
+                  "A. Money.",
+                  "B. Health.",
+                  "C. Hard work and good character.",
+                  "D. A massive enterprise."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 2】\"his parents were swift to reinforce values of hard work and good character.\""
+      },
+      {
+            "q": "3. What was Raphael’s dream?",
+            "opts": [
+                  "A. To win the monarchy’s physical fitness award.",
+                  "B. To win the Presidential Fitness Award.",
+                  "C. To be a healthy man.",
+                  "D. To own a massive enterprise."
+            ],
+            "ans": 3,
+            "exp": "【出处：Paragraph 2】\"He dreamed of someday being the owner of a business that would be a massive enterprise.\""
+      },
+      {
+            "q": "4. Which of the following is NOT true?",
+            "opts": [
+                  "A. Raphael seldom ate desserts because he didn’t like sweet food.",
+                  "B. Raphael exercised regularly in order to keep fit.",
+                  "C. Raphael understood that health was basic to his future success.",
+                  "D. Raphael would eat an ice cream cone sometimes."
+            ],
+            "ans": 0,
+            "exp": "【出处：Paragraph 2】\"He ate well, usually avoiding desserts except for an occasional ice cream cone.\" He avoided sweets for health, not dislike."
+      },
+      {
+            "q": "5. How would you describe Raphael?",
+            "opts": [
+                  "A. Hard-working.",
+                  "B. Perseverant.",
+                  "C. Ambitious.",
+                  "D. All of the above."
+            ],
+            "ans": 3,
+            "exp": "【出处：Paragraph 2 & 3】Raphael worked hard, exercised daily even when sluggish (perseverant), and dreamed of owning a massive enterprise (ambitious)."
+      },
+      {
+            "q": "6. Which award had Raphael already earned before this race?",
+            "opts": [
+                  "A. The Olympic Gold Medal.",
+                  "B. The Presidential Fitness Award in America.",
+                  "C. The European Marathon Trophy.",
+                  "D. The Royal Business Award."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 1】\"He had already travelled to America to earn the Presidential Fitness Award\""
+      },
+      {
+            "q": "7. What kind of family background did Raphael come from?",
+            "opts": [
+                  "A. A wealthy noble family.",
+                  "B. A family of professional athletes.",
+                  "C. A family born into poverty.",
+                  "D. A family of business owners."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 2】\"Raphael had been born into poverty, but his parents were swift to reinforce values of hard work and good character.\""
+      },
+      {
+            "q": "8. What was the first obstacle Raphael faced in the course?",
+            "opts": [
+                  "A. Climbing a tall brick wall.",
+                  "B. Swimming across a cold river.",
+                  "C. Creeping through a tunnel.",
+                  "D. Jumping over deep ditches."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 3】\"As he crept through a tunnel, the first of the obstacles for the challenging course\""
+      },
+      {
+            "q": "9. How did Raphael handle his wandering thoughts during the obstacle course?",
+            "opts": [
+                  "A. He let them motivate him to run faster.",
+                  "B. He released them and concentrated on the task at hand.",
+                  "C. He stopped to write them down.",
+                  "D. He talked to another runner about them."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 3】\"he released his wandering thoughts and concentrated on the task at hand.\""
+      },
+      {
+            "q": "10. How did Raphael view his success at the end of the test?",
+            "opts": [
+                  "A. As the final peak of his life.",
+                  "B. As an easy victory that required no effort.",
+                  "C. As just the beginning of achieving his big dreams.",
+                  "D. As proof that he should give up running."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 3】\"But with his big dreams, he knew this was just the beginning.\""
+      }
+]
+  },
+  {
+    id: 4,
+    num: "04",
+    title: "奥斯卡奖的起源与保密",
+    enTitle: "The Academy Awards & Oscar's Secrecy",
+    tag: "文化",
+    words: 302,
+    summary: "今昔对比奥斯卡：从1929年非公开且提前公布名单的晚宴、1935年小金人得名，到现代电视转播及会计师双信封严格保密机制。",
+    svg: `<svg viewBox="0 0 680 264" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="c4" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">
+          <path class="d-caret" d="M 3 1.2 L 7.5 5 L 3 8.8"/>
+        </marker>
+      </defs>
+      <rect class="d-node-step" x="20" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="108" y="52" text-anchor="middle" dominant-baseline="central">1929 首届典礼</text>
+      <text class="d-t4" x="108" y="75" text-anchor="middle" dominant-baseline="central">270人晚宴 · 非公开</text>
+      <line class="d-edge" x1="204" y1="62" x2="244" y2="62" marker-end="url(#c4)"/>
+      <rect class="d-node-store" x="252" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="340" y="52" text-anchor="middle" dominant-baseline="central">早期无悬念</text>
+      <text class="d-t4" x="340" y="75" text-anchor="middle" dominant-baseline="central">名单数月前已公开</text>
+      <line class="d-edge" x1="436" y1="62" x2="476" y2="62" marker-end="url(#c4)"/>
+      <rect class="d-node-focal" x="484" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="572" y="52" text-anchor="middle" dominant-baseline="central">约1935 得名</text>
+      <text class="d-t4" x="572" y="75" text-anchor="middle" dominant-baseline="central">传似“奥斯卡叔叔”</text>
+      <path class="d-edge" d="M 572 108 L 572 116 Q 572 132 556 132 L 124 132 Q 108 132 108 148 L 108 156" marker-end="url(#c4)"/>
+      <rect class="d-node-focal" x="20" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="108" y="192" text-anchor="middle" dominant-baseline="central">多组分别计票</text>
+      <text class="d-t4" x="108" y="215" text-anchor="middle" dominant-baseline="central">电视普及 · 全球关注</text>
+      <line class="d-edge" x1="204" y1="202" x2="244" y2="202" marker-end="url(#c4)"/>
+      <rect class="d-node-store" x="252" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="340" y="192" text-anchor="middle" dominant-baseline="central">严格保密知情人</text>
+      <text class="d-t4" x="340" y="215" text-anchor="middle" dominant-baseline="central">仅2名会计师可见结果</text>
+      <line class="d-edge" x1="436" y1="202" x2="476" y2="202" marker-end="url(#c4)"/>
+      <rect class="d-node-step" x="484" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="572" y="192" text-anchor="middle" dominant-baseline="central">双套密封信封</text>
+      <text class="d-t4" x="572" y="215" text-anchor="middle" dominant-baseline="central">各自携带 · 一套备用</text>
+    </svg>`,
+    paragraphs: [
+      {
+        en: "The yearly Academy Awards ceremony was once a private affair. Now because of television, it is very much a public affair.",
+        zh: "一年一度的奥斯卡颁奖典礼曾经是一场非公开的私人聚会。如今由于电视的普及，它已经完全成了一场公众盛事。"
+      },
+      {
+        en: "Every January, when the calendar has turned to a new year, the attention of the entertainment community and of film fans around the world turns to the upcoming Academy Awards presented by the Academy of Motion Picture Arts and Sciences to outstanding actors, and others involved in the motion picture industry.",
+        zh: "每年一月，当日历翻到新的一年，娱乐界以及世界各地影迷的目光，都会聚焦到即将由美国电影艺术与科学学院颁发的奥斯卡奖上，该奖项旨在表彰杰出的演员及电影行业的其他从业者。"
+      },
+      {
+        en: "It all began on May 16, 1929, when 270 men and women sat down to dinner at the Hollywood Roosevelt Hotel. There was no secret about the winners. The names of the winners had been known for months. Janet Gaynor, for example, had won as Best Actress. Douglas Fairbanks presented her with the famous gold statuette. The statuette was not then called Oscar. Like a new actor, Oscar was unknown. About six years later, it somehow got the renowned name. A number of explanations have been offered for its origin, but nobody knows the true story for certain. A popular story has been that an academy librarian and eventual executive director, Margaret Herrick, thought it was like her Uncle Oscar and said so, and that the statuette began to be referred to as Oscar.",
+        zh: "这一切始于1929年5月16日，当时270位男女宾客齐聚好莱坞罗斯福酒店共进晚餐。那时的获奖名单毫无秘密可言，早在几个月前就已经广为人知。例如，珍妮特·盖诺荣获最佳女演员奖，道格拉斯·范朋克向她颁发了著名的金色小雕像。当时，这座小雕像还没有被称为“奥斯卡”。就像一位初出茅庐的新演员一样，“奥斯卡”这个名字还无人知晓。大约六年后，它不知怎么地就获得了这个享誉世界的名字。关于这个名字的来历有许多解释，但没人确切知道真实的故事。一个广为流传的说法是，学院的一名图书管理员、后来的执行董事玛格丽特·赫里克觉得这座雕像长得像她的奥斯卡叔叔并说了出来，于是小雕像便开始被称为“奥斯卡”。"
+      },
+      {
+        en: "Nowadays the results of the Oscar voting are kept secret. Only two people know the winners before the names are announced at the ceremony. The counting of votes is not done by one group of people but by different groups. Nobody except two members of an accounting company sees the final results. The information is not kept in an open file. Winners’ names are placed in closed envelopes. The accountants each carry a complete set of envelops to the ceremony. One set is simply a spare to be used in case something happens to the other one.",
+        zh: "如今，奥斯卡的投票结果是严格保密的。在颁奖典礼正式公布名单之前，只有两个人知道获奖者是谁。计票工作并不是由同一个团队完成，而是由不同的小组分别进行。除了某会计师事务所的两名成员外，没有人能看到最终结果。相关信息不会保存在公开文件中，获奖者的名字会被装进密封的信封里。两名会计师每人各携带一套完整的信封前往典礼现场，其中一套纯粹作为备用，以防另一套出现意外情况。"
+      }
+    ],
+    vocab: [
+      { word: "private", pos: "adj.", zh: "非公开的；私人的" },
+      { word: "outstanding", pos: "adj.", zh: "杰出的" },
+      { word: "statuette", pos: "n.", zh: "小雕像" },
+      { word: "renowned", pos: "adj.", zh: "著名的；享有盛誉的" },
+      { word: "origin", pos: "n.", zh: "来历；起源" },
+      { word: "eventual", pos: "adj.", zh: "最后的；最终的" },
+      { word: "accounting company", pos: "n.", zh: "会计师事务所" },
+      { word: "spare", pos: "n./adj.", zh: "备用品；备用的" }
+    ],
+    quiz: [
+      {
+            "q": "1. Which of the following is NOT true about the Academy Awards?",
+            "opts": [
+                  "A. The ceremony is held every year in Hollywood.",
+                  "B. The ceremony only draws the attention of the film circles.",
+                  "C. The awards are presented by the Academy of Motion Picture Arts and Sciences.",
+                  "D. The voting is organized with very careful and strict rules."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 2】\"the attention of the entertainment community and of film fans around the world turns to the upcoming Academy Awards\""
+      },
+      {
+            "q": "2. May 16, 1929 marks ______.",
+            "opts": [
+                  "A. Douglas Fairbanks’s first winning of an Academy Award",
+                  "B. the first time Oscar got its name",
+                  "C. the first time the awards were kept secret",
+                  "D. Janet Gaynor’s recognition as Best Actress"
+            ],
+            "ans": 3,
+            "exp": "【出处：Paragraph 3】\"Janet Gaynor, for example, had won as Best Actress. Douglas Fairbanks presented her with the famous gold statuette.\""
+      },
+      {
+            "q": "3. Who knows the results of the Oscar voting before the award ceremony?",
+            "opts": [
+                  "A. The host of the award ceremony.",
+                  "B. The two accountants of the accounting company.",
+                  "C. The sponsor of the award ceremony.",
+                  "D. The important guests present at the award ceremony."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 4】\"Nobody except two members of an accounting company sees the final results.\""
+      },
+      {
+            "q": "4. When was the gold statuette named Oscar?",
+            "opts": [
+                  "A. 1929.",
+                  "B. 1931.",
+                  "C. 1935.",
+                  "D. 1936."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 3】\"It all began on May 16, 1929... About six years later, it somehow got the renowned name.\" (1929 + 6 = 1935)."
+      },
+      {
+            "q": "5. Why are two sets of envelopes prepared for the ceremony?",
+            "opts": [
+                  "A. One is for New York, the other is for Hollywood.",
+                  "B. To make sure the information about the winners is perfectly safe.",
+                  "C. One is for the ceremony, the other is for the newspapers.",
+                  "D. It is the traditional custom."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 4】\"One set is simply a spare to be used in case something happens to the other one.\""
+      },
+      {
+            "q": "6. What turned the Academy Awards from a private affair into a public affair?",
+            "opts": [
+                  "A. Newspaper advertisements.",
+                  "B. Radio broadcasts.",
+                  "C. Television.",
+                  "D. The Internet."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 1】\"Now because of television, it is very much a public affair.\""
+      },
+      {
+            "q": "7. How many people attended the first Academy Awards dinner in 1929?",
+            "opts": [
+                  "A. 120.",
+                  "B. 270.",
+                  "C. 302.",
+                  "D. 500."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 3】\"when 270 men and women sat down to dinner at the Hollywood Roosevelt Hotel.\""
+      },
+      {
+            "q": "8. In 1929, how long had the winners' names been known before the dinner?",
+            "opts": [
+                  "A. For a few minutes.",
+                  "B. For one night.",
+                  "C. For months.",
+                  "D. They were kept completely secret."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 3】\"There was no secret about the winners. The names of the winners had been known for months.\""
+      },
+      {
+            "q": "9. According to a popular story, who said the statuette looked like her Uncle Oscar?",
+            "opts": [
+                  "A. Janet Gaynor.",
+                  "B. Douglas Fairbanks.",
+                  "C. Margaret Herrick.",
+                  "D. Mrs. Cook."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 3】\"an academy librarian and eventual executive director, Margaret Herrick, thought it was like her Uncle Oscar and said so\""
+      },
+      {
+            "q": "10. How is the counting of Oscar votes carried out nowadays?",
+            "opts": [
+                  "A. By one single group of actors.",
+                  "B. By different groups of people.",
+                  "C. By film fans around the world online.",
+                  "D. By the Hollywood Roosevelt Hotel staff."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 4】\"The counting of votes is not done by one group of people but by different groups.\""
+      }
+]
+  },
+  {
+    id: 5,
+    num: "05",
+    title: "海上救援与追船人",
+    enTitle: "Rescue at Sea",
+    tag: "故事",
+    words: 399,
+    summary: "轮船在途中紧急减速掉头营救落水者，救上甲板后才揭晓真相：此人因错过轮船而驾渔船追赶并最终成功。",
+    svg: `<svg viewBox="0 0 680 264" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="c5" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">
+          <path class="d-caret" d="M 3 1.2 L 7.5 5 L 3 8.8"/>
+        </marker>
+      </defs>
+      <rect class="d-node-step" x="20" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="108" y="52" text-anchor="middle" dominant-baseline="central">餐厅突发异常</text>
+      <text class="d-t4" x="108" y="75" text-anchor="middle" dominant-baseline="central">低声汇报 · 轮机长离席</text>
+      <line class="d-edge" x1="204" y1="62" x2="244" y2="62" marker-end="url(#c5)"/>
+      <rect class="d-node-focal" x="252" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="340" y="52" text-anchor="middle" dominant-baseline="central">消息传开（第17题）</text>
+      <text class="d-t4" x="340" y="75" text-anchor="middle" dominant-baseline="central">先听说海里有人</text>
+      <line class="d-edge" x1="436" y1="62" x2="476" y2="62" marker-end="url(#c5)"/>
+      <rect class="d-node-store" x="484" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="572" y="52" text-anchor="middle" dominant-baseline="central">船只减速掉头</text>
+      <text class="d-t4" x="572" y="75" text-anchor="middle" dominant-baseline="central">乘客涌向甲板与舷窗</text>
+      <path class="d-edge" d="M 572 108 L 572 116 Q 572 132 556 132 L 124 132 Q 108 132 108 148 L 108 156" marker-end="url(#c5)"/>
+      <rect class="d-node-focal" x="20" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="108" y="192" text-anchor="middle" dominant-baseline="central">放下救生艇</text>
+      <text class="d-t4" x="108" y="215" text-anchor="middle" dominant-baseline="central">4船员 + 1官员 + 船医</text>
+      <line class="d-edge" x1="204" y1="202" x2="244" y2="202" marker-end="url(#c5)"/>
+      <rect class="d-node-store" x="252" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="340" y="192" text-anchor="middle" dominant-baseline="central">成功救回甲板</text>
+      <text class="d-t4" x="340" y="215" text-anchor="middle" dominant-baseline="central">裹毛毯 · 仍能步行就医</text>
+      <line class="d-edge" x1="436" y1="202" x2="476" y2="202" marker-end="url(#c5)"/>
+      <rect class="d-node-step" x="484" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="572" y="192" text-anchor="middle" dominant-baseline="central">反转真相</text>
+      <text class="d-t4" x="572" y="215" text-anchor="middle" dominant-baseline="central">错失轮船 · 乘渔船追赶</text>
+    </svg>`,
+    paragraphs: [
+      {
+        en: "We learned that something unusual was happening when one of the ship’s officers came up to the chief engineer, who was sitting at our table, and spoke to him in a low voice. The chief engineer got up from the table immediately, and with a brief excuse, which told us nothing, left the dining room. At first we thought that there had been an accident or that a fire had broken out on board, but in a few minutes word went around that a man had been seen in the ocean. We noticed that the ship was slowing down, and then, with a sudden violent motion, it began to turn around. Some of the passengers did not wait to finish their meal but immediately rushed up on deck. Others crowded around the portholes. There was so much confusion in the dining room that we finally decided to join the watchers.",
+        zh: "当一名船员走到我们这桌、俯身低声向轮机长汇报情况时，我们意识到发生了不寻常的事。轮机长立刻起身，简单说了句歉意（没透露任何细节）便离开了餐厅。起初，我们以为船上出了什么事故或着火了，但几分钟后就传开了消息：有人在海里发现了一个人。我们感觉到船正在减速，随后伴随着一阵剧烈的晃动，船开始掉头。一些乘客甚至没等吃完饭，就立刻冲上了甲板；另一些人则挤在舷窗周围。餐厅里一片混乱，我们最终也决定加入围观的人群。"
+      },
+      {
+        en: "Once we stepped out on deck, we found out that one of the crew had seen a man in the ocean some distance from the ship. He had informed the captain and the captain had ordered the ship to be turned around at once. We were now only about two hundred yards or so from the man, and a lifeboat had already been lowered into the water. In it there were four crew members, an officer and the ship’s doctor. The officer shouted an order and the crew began to row away from the ship. Looking in the direction the lifeboat was heading, we were able to make out the exact position of the man in the water. He was holding on to something quite large that looked like a broken section of a small fishing boat.",
+        zh: "一走到甲板上，我们就了解到，原来是一名船员在离船不远的海面上发现了这个人。他立即通知了船长，船长随即下令立刻掉头。此时我们离那个人只有大约两百码的距离，一艘救生艇已经放进了水里。艇上有四名船员、一名高级船员和船医。那名高级船员一声令下，船员们开始划船离开大船。顺着救生艇前进的方向望去，我们能看清那个落水者的确切位置——他正紧紧抓着一个相当大的物体，看起来像是一艘小渔船的残骸。"
+      },
+      {
+        en: "The lifeboat finally reached the man and two of the sailors managed to haul the man into the boat.",
+        zh: "救生艇终于划到了那个人身边，两名水手设法把他拖上了艇。"
+      },
+      {
+        en: "Then the crew began to row back to the ship again. The rescued man, wrapped in a blanket, was helped up the rope ladder and onto the deck. Leaning on the arm of the ship’s doctor, but still able to walk in spite of his experience, he was led off to the ship’s hospital. As they passed along the deck, everyone cheered and applauded.",
+        zh: "随后船员们开始划船返回大船。被救起的人身上裹着一条毛毯，在大家的搀扶下爬上绳梯登上了甲板。他挽着船医的手臂，虽然经历了这番折腾，但依然能够自己行走，随后被带往船上的医务室。当他们沿着甲板走过时，每个人都欢呼鼓掌起来。"
+      },
+      {
+        en: "Can you imagine why the man was floating in the ocean? He missed the ship and then decided to try and catch it in his fishing boat. And he made it!",
+        zh: "你能想象这个人为什么会漂在海里吗？原来他错过了这艘船，于是决定开着自己的渔船去追——而且他还真的追上了！"
+      }
+    ],
+    vocab: [
+      { word: "unusual", pos: "adj.", zh: "不寻常的" },
+      { word: "violent", pos: "adj.", zh: "剧烈的；猛烈的" },
+      { word: "portholes", pos: "n.", zh: "舷窗" },
+      { word: "confusion", pos: "n.", zh: "混乱" },
+      { word: "informed", pos: "v.", zh: "通知，告诉" },
+      { word: "lifeboat", pos: "n.", zh: "救生艇" },
+      { word: "haul", pos: "v.", zh: "拖，拉" },
+      { word: "wrapped", pos: "v.", zh: "包裹" },
+      { word: "applauded", pos: "v.", zh: "鼓掌" }
+    ],
+    quiz: [
+      {
+            "q": "1. What had happened when the officer came up to the chief engineer?",
+            "opts": [
+                  "A. A fire had broken out on board.",
+                  "B. A man had fallen into the ocean from the ship.",
+                  "C. The ship had been stopped because of an accident.",
+                  "D. One of the crew had spotted a man in the ocean."
+            ],
+            "ans": 3,
+            "exp": "【出处：Paragraph 2】\"one of the crew had seen a man in the ocean some distance from the ship.\""
+      },
+      {
+            "q": "2. We found out a man had been seen in the ocean ______.",
+            "opts": [
+                  "A. as soon as we stepped on deck",
+                  "B. when we were having meal with the chief engineer",
+                  "C. before we noticed that the ship was slowing down",
+                  "D. after the chief engineer had told us"
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 1】\"in a few minutes word went around that a man had been seen in the ocean. We noticed that the ship was slowing down...\""
+      },
+      {
+            "q": "3. Who was NOT sent in the lifeboat to save the man?",
+            "opts": [
+                  "A. The doctor.",
+                  "B. The officer.",
+                  "C. Four crew members.",
+                  "D. The chief engineer."
+            ],
+            "ans": 3,
+            "exp": "【出处：Paragraph 2】\"In it there were four crew members, an officer and the ship’s doctor.\""
+      },
+      {
+            "q": "4. When the man was saved and brought back to the ship ______.",
+            "opts": [
+                  "A. he was wrapped in a blanket because he was unconscious",
+                  "B. he could still walk but wasn’t able to speak",
+                  "C. he told us about his experience and was taken to the hospital",
+                  "D. he had to lean on the arm of the doctor because he couldn’t walk any more"
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 4 & 5】He was wrapped in a blanket, still able to walk, and led to the ship's hospital; Paragraph 5 later reveals his story."
+      },
+      {
+            "q": "5. The man was floating in the ocean because ______.",
+            "opts": [
+                  "A. he missed his broken fishing boat",
+                  "B. he wanted to catch the ship he had missed",
+                  "C. he wanted to hold on to his fishing boat",
+                  "D. he wanted to catch his missing fishing boat"
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 5】\"He missed the ship and then decided to try and catch it in his fishing boat.\""
+      },
+      {
+            "q": "6. What did the passengers initially think had happened before word went around?",
+            "opts": [
+                  "A. Someone had missed the ship.",
+                  "B. There had been an accident or a fire on board.",
+                  "C. The ship was arriving at port early.",
+                  "D. A storm was approaching."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 1】\"At first we thought that there had been an accident or that a fire had broken out on board\""
+      },
+      {
+            "q": "7. About how far was the ship from the man when the passengers stepped out on deck?",
+            "opts": [
+                  "A. About fifty feet.",
+                  "B. About two hundred yards.",
+                  "C. About two miles.",
+                  "D. About twenty yards."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 2】\"We were now only about two hundred yards or so from the man\""
+      },
+      {
+            "q": "8. What was the man holding on to in the water?",
+            "opts": [
+                  "A. A rubber life ring.",
+                  "B. A large wooden door.",
+                  "C. A broken section of a small fishing boat.",
+                  "D. A rope from the main ship."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 2】\"He was holding on to something quite large that looked like a broken section of a small fishing boat.\""
+      },
+      {
+            "q": "9. How did the rescued man get back onto the deck of the big ship?",
+            "opts": [
+                  "A. He was lifted by a crane.",
+                  "B. He climbed up the rope ladder with help.",
+                  "C. He swam to the bottom stairs.",
+                  "D. He jumped from the lifeboat."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 4】\"The rescued man, wrapped in a blanket, was helped up the rope ladder and onto the deck.\""
+      },
+      {
+            "q": "10. How did everyone on deck react as the rescued man was led to the hospital?",
+            "opts": [
+                  "A. They remained silently worried.",
+                  "B. They blamed him for delaying the ship.",
+                  "C. They cheered and applauded.",
+                  "D. They hurried back to finish dinner."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 4】\"As they passed along the deck, everyone cheered and applauded.\""
+      }
+]
+  },
+  {
+    id: 6,
+    num: "06",
+    title: "博芬先生的冻鱼条玩笑",
+    enTitle: "Mr. Boffin's Fish Sticks Joke",
+    tag: "幽默",
+    words: 295,
+    summary: "校长因食堂投诉半数学生拒吃冻鱼条而召见博芬先生，后者才坦白自己开玩笑说冻鱼条是蚯蚓和机油做的。",
+    svg: `<svg viewBox="0 0 680 264" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="c6" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">
+          <path class="d-caret" d="M 3 1.2 L 7.5 5 L 3 8.8"/>
+        </marker>
+      </defs>
+      <rect class="d-node-step" x="20" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="108" y="52" text-anchor="middle" dominant-baseline="central">被校长叫住</text>
+      <text class="d-t4" x="108" y="75" text-anchor="middle" dominant-baseline="central">博芬路过 · 坐上摇椅</text>
+      <line class="d-edge" x1="204" y1="62" x2="244" y2="62" marker-end="url(#c6)"/>
+      <rect class="d-node-store" x="252" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="340" y="52" text-anchor="middle" dominant-baseline="central">食堂阿姨投诉</text>
+      <text class="d-t4" x="340" y="75" text-anchor="middle" dominant-baseline="central">半数学生拒吃冻鱼条</text>
+      <line class="d-edge" x1="436" y1="62" x2="476" y2="62" marker-end="url(#c6)"/>
+      <rect class="d-node-focal" x="484" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="572" y="52" text-anchor="middle" dominant-baseline="central">交代玩笑起因</text>
+      <text class="d-t4" x="572" y="75" text-anchor="middle" dominant-baseline="central">想起“虫子”那件事</text>
+      <path class="d-edge" d="M 572 108 L 572 116 Q 572 132 556 132 L 124 132 Q 108 132 108 148 L 108 156" marker-end="url(#c6)"/>
+      <rect class="d-node-focal" x="20" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="108" y="192" text-anchor="middle" dominant-baseline="central">离谱配方笑话</text>
+      <text class="d-t4" x="108" y="215" text-anchor="middle" dominant-baseline="central">蚯蚓 · 鱼内脏 · 机油炸</text>
+      <line class="d-edge" x1="204" y1="202" x2="244" y2="202" marker-end="url(#c6)"/>
+      <rect class="d-node-store" x="252" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="340" y="192" text-anchor="middle" dominant-baseline="central">学生信以为真</text>
+      <text class="d-t4" x="340" y="215" text-anchor="middle" dominant-baseline="central">校长责令消除影响</text>
+      <line class="d-edge" x1="436" y1="202" x2="476" y2="202" marker-end="url(#c6)"/>
+      <rect class="d-node-step" x="484" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="572" y="192" text-anchor="middle" dominant-baseline="central">幽默尾声反转</text>
+      <text class="d-t4" x="572" y="215" text-anchor="middle" dominant-baseline="central">追问“蛆”后急喊停</text>
+    </svg>`,
+    paragraphs: [
+      {
+        en: "Mr. Boffin was walking past the office toward his classroom. He wanted to correct some papers before his students were done with lunch. Suddenly, he heard Mr. Kay’s voice summoning him from the open door.",
+        zh: "博芬先生（Mr. Boffin）正走过办公室，朝自己的教室走去。他想趁学生们还没吃完午饭，先批改一些作业。突然，他听到凯先生（Mr. Kay）从敞开的门里传来的声音，叫他进去。"
+      },
+      {
+        en: "“Mr. Boffin, can I see you for a minute?” the principal called out. Mr. Boffin walked into the office and sat down in the big wooden rocking chair that Mr. Kay kept by his desk. Many a wayward child had sat in that chair. Mr. Boffin hoped that he hadn’t done anything too wayward. “What’s up?” he asked.",
+        zh: "“博芬先生，能过来一下吗？”校长喊道。博芬先生走进办公室，坐到凯先生办公桌旁那把大木头摇椅上。很多淘气任性的孩子都坐过这把椅子。博芬先生希望自己没做什么太出格的事。“怎么了？”他问道。"
+      },
+      {
+        en: "Mr. Kay sat back in his chair, took a deep breath, and sighed. “I just got a call from Mrs. Cook. She’s very upset about today’s lunch in her cafeteria.” “Oh?” Mr. Boffin replied innocently. “It seems that about half of your students refused to have any of her fish sticks with their meals. She thinks you might have said something to them that made that happen.”",
+        zh: "凯先生往椅背上一靠，深吸了一口气，叹道：“我刚接到库克太太的电话。她对今天食堂的午餐非常生气。”“哦？”博芬先生一脸无辜地回答。“好像你班上有一半左右的学生拒绝吃她做的冻鱼条。她觉得可能是你跟他们说了什么才导致这样的。”"
+      },
+      {
+        en: "Mr. Boffin gazed at the ceiling thoughtfully. “Maybe it was the worm thing,” he said. “She said something about worms,” Mr. Kay responded, “but she was so angry, I couldn’t quite make it out.”",
+        zh: "博芬先生若有所思地盯着天花板。“也许是关于虫子的那件事吧，”他说。“她是提到了虫子，”凯先生回应道，“但她气得太厉害，我没太听明白。”"
+      },
+      {
+        en: "Mr. Boffin looked surprised at her reaction. “I did just happen to mention, as a joke of course, that the fish sticks were really made of ground up earthworms. I explained that they were flavored with fish guts, breaded, and then fried in motor oil.”",
+        zh: "博芬先生对她的反应显得很惊讶。“我只是顺嘴提了一句——当然是开玩笑的——说那些冻鱼条其实是把蚯蚓捣碎做的。我还解释说，它们是用鱼内脏调的味，裹上面包糠，最后用机油炸出来的。”"
+      },
+      {
+        en: "“Apparently, a lot of your kids believed it was true,” Mr. Kay stated. “Mr. Boffin, I’ll leave it to you to undo the damage.” “Yes, Sir,” Mr. Boffin promised as he rose and started for the door. “And what was that thing about maggots?” Mr. Kay asked. “No, wait. Don’t answer! I don’t want to know!”",
+        zh: "“显然，你的很多学生都信以为真了，”凯先生说，“博芬先生，消除这个坏影响的事就交给你了。”“好的，先生。”博芬先生答应着，起身朝门口走去。“还有，那件关于蛆的事是怎么回事？”凯先生问道，“不，等等，别回答！我不想知道！”"
+      }
+    ],
+    vocab: [
+      { word: "summoning", pos: "v.", zh: "召唤" },
+      { word: "principal", pos: "n.", zh: "校长" },
+      { word: "wayward", pos: "adj.", zh: "任性的；淘气的" },
+      { word: "cafeteria", pos: "n.", zh: "自助餐厅；食堂" },
+      { word: "innocently", pos: "adv.", zh: "无辜地" },
+      { word: "fish sticks", pos: "n.", zh: "冻鱼条" },
+      { word: "make it out", pos: "phr.", zh: "理解；听明白" },
+      { word: "earthworms", pos: "n.", zh: "蚯蚓" },
+      { word: "apparently", pos: "adv.", zh: "显然" },
+      { word: "undo", pos: "v.", zh: "消除；撤销" },
+      { word: "maggots", pos: "n.", zh: "蛆" }
+    ],
+    quiz: [
+      {
+            "q": "1. Where was Mr. Boffin going when the principal summoned him?",
+            "opts": [
+                  "A. To the school cafeteria.",
+                  "B. To his classroom to correct some papers.",
+                  "C. Home for lunch.",
+                  "D. To the teachers' parking lot."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 1】\"Mr. Boffin was walking past the office toward his classroom. He wanted to correct some papers before his students were done with lunch.\""
+      },
+      {
+            "q": "2. What kind of chair did Mr. Boffin sit in inside the principal's office?",
+            "opts": [
+                  "A. A modern plastic desk chair.",
+                  "B. A soft leather sofa.",
+                  "C. A big wooden rocking chair.",
+                  "D. A metal folding stool."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 2】\"sat down in the big wooden rocking chair that Mr. Kay kept by his desk.\""
+      },
+      {
+            "q": "3. Who had called the principal to complain about lunch?",
+            "opts": [
+                  "A. Mrs. Daxon.",
+                  "B. Mrs. Cook.",
+                  "C. Miss Joan.",
+                  "D. One of Mr. Boffin's students."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 3】\"I just got a call from Mrs. Cook. She’s very upset about today’s lunch in her cafeteria.\""
+      },
+      {
+            "q": "4. Roughly how many of Mr. Boffin's students refused to eat the fish sticks?",
+            "opts": [
+                  "A. Almost all of them.",
+                  "B. Only two or three.",
+                  "C. About half of them.",
+                  "D. None of them."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 3】\"It seems that about half of your students refused to have any of her fish sticks with their meals.\""
+      },
+      {
+            "q": "5. According to Mr. Boffin's joke, what were the fish sticks really made of?",
+            "opts": [
+                  "A. Mashed potatoes and paper.",
+                  "B. Ground up earthworms.",
+                  "C. Chopped vegetables.",
+                  "D. Dried tree bark."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 5】\"that the fish sticks were really made of ground up earthworms.\""
+      },
+      {
+            "q": "6. In the joke, what were the fish sticks fried in?",
+            "opts": [
+                  "A. Olive oil.",
+                  "B. Butter.",
+                  "C. Motor oil.",
+                  "D. Cold water."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 5】\"flavored with fish guts, breaded, and then fried in motor oil.\""
+      },
+      {
+            "q": "7. Why couldn't Mr. Kay clearly understand what Mrs. Cook said about worms?",
+            "opts": [
+                  "A. The phone connection was broken.",
+                  "B. She was speaking a foreign language.",
+                  "C. She was so angry that he couldn't quite make it out.",
+                  "D. He wasn't paying attention."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 4】\"but she was so angry, I couldn’t quite make it out.\""
+      },
+      {
+            "q": "8. What did Mr. Kay ask Mr. Boffin to do?",
+            "opts": [
+                  "A. Buy lunch for all the students.",
+                  "B. Undo the damage caused by his joke.",
+                  "C. Cook new fish sticks in the cafeteria.",
+                  "D. Stay in the rocking chair all afternoon."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 6】\"Mr. Boffin, I’ll leave it to you to undo the damage.\""
+      },
+      {
+            "q": "9. What topic did Mr. Kay start to ask about right as Mr. Boffin headed for the door?",
+            "opts": [
+                  "A. Spiders.",
+                  "B. Maggots.",
+                  "C. Frogs.",
+                  "D. Cockroaches."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 6】\"And what was that thing about maggots?\" Mr. Kay asked."
+      },
+      {
+            "q": "10. Why did Mr. Kay suddenly say, \"No, wait. Don't answer!\"?",
+            "opts": [
+                  "A. He had already heard the answer from Mrs. Cook.",
+                  "B. He was afraid Mr. Boffin's explanation would be even more disgusting.",
+                  "C. Another phone call interrupted them.",
+                  "D. The lunch bell started ringing."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 6】\"No, wait. Don’t answer! I don’t want to know!\" (After hearing the earthworm/motor oil joke, he didn't want to know about maggots.)"
+      }
+]
+  },
+  {
+    id: 7,
+    num: "07",
+    title: "独臂柔道男孩",
+    enTitle: "The One-Armed Judo Boy",
+    tag: "哲理",
+    words: 354,
+    summary: "失去左臂的10岁男孩拜师柔道，师父只教一招却助他一路夺冠——因该招唯一破解方式就是抓住左臂，最大弱点反成最大优势。",
+    svg: `<svg viewBox="0 0 680 264" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="c7" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">
+          <path class="d-caret" d="M 3 1.2 L 7.5 5 L 3 8.8"/>
+        </marker>
+      </defs>
+      <rect class="d-node-step" x="20" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="108" y="52" text-anchor="middle" dominant-baseline="central">拜师学习柔道</text>
+      <text class="d-t4" x="108" y="75" text-anchor="middle" dominant-baseline="central">失去左臂 · 仅学一招</text>
+      <line class="d-edge" x1="204" y1="62" x2="244" y2="62" marker-end="url(#c7)"/>
+      <rect class="d-node-store" x="252" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="340" y="52" text-anchor="middle" dominant-baseline="central">信任师父苦练</text>
+      <text class="d-t4" x="340" y="75" text-anchor="middle" dominant-baseline="central">虽有疑惑 · 坚持参赛</text>
+      <line class="d-edge" x1="436" y1="62" x2="476" y2="62" marker-end="url(#c7)"/>
+      <rect class="d-node-focal" x="484" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="572" y="52" text-anchor="middle" dominant-baseline="central">连胜闯入决赛</text>
+      <text class="d-t4" x="572" y="75" text-anchor="middle" dominant-baseline="central">前两场轻取 · 第三场反制</text>
+      <path class="d-edge" d="M 572 108 L 572 116 Q 572 132 556 132 L 124 132 Q 108 132 108 148 L 108 156" marker-end="url(#c7)"/>
+      <rect class="d-node-store" x="20" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="108" y="192" text-anchor="middle" dominant-baseline="central">决赛逆转夺冠</text>
+      <text class="d-t4" x="108" y="215" text-anchor="middle" dominant-baseline="central">师父阻暂停 · 抓失误压制</text>
+      <line class="d-edge" x1="204" y1="202" x2="244" y2="202" marker-end="url(#c7)"/>
+      <rect class="d-node-focal" x="252" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="340" y="192" text-anchor="middle" dominant-baseline="central">揭晓两大原因</text>
+      <text class="d-t4" x="340" y="215" text-anchor="middle" dominant-baseline="central">摔技极精 · 破招须抓左臂</text>
+      <line class="d-edge" x1="436" y1="202" x2="476" y2="202" marker-end="url(#c7)"/>
+      <rect class="d-node-step" x="484" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="572" y="192" text-anchor="middle" dominant-baseline="central">文章核心主旨</text>
+      <text class="d-t4" x="572" y="215" text-anchor="middle" dominant-baseline="central">最大弱点化作最大优势</text>
+    </svg>`,
+    paragraphs: [
+      {
+        en: "Sometimes your biggest weakness can become your biggest strength. Take, for example, the story of one 10-year-old boy who decided to study judo despite the fact that he had lost his left arm in a devastating car accident.",
+        zh: "有时，你最大的弱点反而能成为你最大的优势。举个例子，有一个10岁的小男孩，尽管在一场毁灭性的车祸中失去了左臂，他依然决定学习柔道。"
+      },
+      {
+        en: "The boy began lessons with an old Japanese judo master. The boy was doing well, so he couldn’t understand why, after three months of training, the master had taught him only one move. “Sensei,” the boy finally said, “shouldn’t I be learning more moves?” “This is the only move you know, but this is the only move you’ll ever need to know,” the sensei replied.",
+        zh: "男孩开始跟着一位年迈的日本柔道大师上课。他学得很好，但实在想不明白：为什么练了整整三个月，师父却只教了他一招。“老师（Sensei），”男孩终于忍不住问道，“我不应该多学几个招式吗？”“这是你唯一会的招式，但也是你这辈子唯一需要会的招式，”师父回答道。"
+      },
+      {
+        en: "Not quite understanding, but believing in his teacher, the boy kept training. Several months later, the sensei took the boy to his first tournament.",
+        zh: "男孩虽然不太明白，但出于对老师的信任，他还是继续坚持训练。几个月后，师父带男孩参加了他的第一场锦标赛。"
+      },
+      {
+        en: "Surprising himself, the boy easily won his first two matches. The third match proved to be more difficult, but after some time, his opponent became impatient and charged; the boy deftly used his one move to win the match. Still amazed by his success, the boy was now in the finals.",
+        zh: "令男孩自己都感到惊讶的是，他轻松地赢下了前两场比赛。第三场比赛变得艰难得多，但过了一会儿，对手变得不耐烦并猛扑过来；男孩灵巧地用出自己那唯一的一招赢下了比赛。男孩还在为自己的胜利惊叹不已，就已经站上了决赛的赛场。"
+      },
+      {
+        en: "This time, his opponent was bigger, stronger, and more experienced. For a while, the boy appeared to be overmatched. Concerned that the boy might get hurt, the referee called a time-out. He was about to stop the match when the sensei intervened. “No,” the sensei insisted, “let him continue.”",
+        zh: "这一次，他的对手体型更大、更强壮，经验也更丰富。一时间，男孩显得落入下风。裁判担心他受伤，叫了暂停，正准备终止比赛时，师父出面阻拦了。“不，”师父坚持说，“让他继续比。”"
+      },
+      {
+        en: "Soon after the match resumed, his opponent made a critical mistake: He dropped his guard. Instantly, the boy used his move to pin him. The boy had won the match and the tournament. He was the champion.",
+        zh: "比赛重新开始后不久，对手犯了一个致命的错误：放松了警惕。男孩立刻使出那一招，将对手压制在地、双肩着地。男孩赢下了这场比赛，也赢得了整场锦标赛——他成了冠军！"
+      },
+      {
+        en: "On the way home, the boy and sensei reviewed every move in each and every match. Then the boy summoned the courage to ask what was really on his mind. “Sensei, how did I win the tournament with only one move?” “You won for two reasons,” the sensei answered. “First, you’ve almost mastered one of the most difficult throws in all of judo. And second, the only known defense for that move is for your opponent to grab your left arm.” The boy’s biggest weakness had become his biggest strength.",
+        zh: "在回家的路上，男孩和师父复盘了每一场比赛里的每一个动作。随后，男孩鼓起勇气问出了藏在心里已久的疑问。“老师，我怎么只靠一招就赢了整场比赛？”“你赢有两个原因，”师父回答说，“第一，你几乎已经掌握了柔道中最难的摔技之一；第二，这一招目前已知的唯一破解方法，就是让对手抓住你的左臂。”男孩最大的弱点，就这样变成了他最大的优势。"
+      }
+    ],
+    vocab: [
+      { word: "judo", pos: "n.", zh: "柔道" },
+      { word: "devastating", pos: "adj.", zh: "毁灭性的" },
+      { word: "opponent", pos: "n.", zh: "对手" },
+      { word: "impatient", pos: "adj.", zh: "不耐心的" },
+      { word: "deftly", pos: "adv.", zh: "灵巧地" },
+      { word: "overmatched", pos: "adj.", zh: "实力不敌的；被打败的" },
+      { word: "referee", pos: "n.", zh: "裁判" },
+      { word: "intervened", pos: "v.", zh: "干涉；阻拦" },
+      { word: "resumed", pos: "v.", zh: "继续；重新开始" },
+      { word: "critical", pos: "adj.", zh: "关键的；致命的" },
+      { word: "pin", pos: "v.", zh: "把对手压倒在地并使其肩着地" },
+      { word: "summoned", pos: "v.", zh: "鼓起（勇气）" }
+    ],
+    quiz: [
+      {
+            "q": "1. What is the main lesson illustrated by the story?",
+            "opts": [
+                  "A. Only young people can master judo.",
+                  "B. Sometimes your biggest weakness can become your biggest strength.",
+                  "C. Learning many moves is always better than mastering one.",
+                  "D. Tall and strong opponents cannot be defeated."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 1 & 7】\"Sometimes your biggest weakness can become your biggest strength.\" / \"The boy’s biggest weakness had become his biggest strength.\""
+      },
+      {
+            "q": "2. How did the 10-year-old boy lose his left arm?",
+            "opts": [
+                  "A. In a devastating car accident.",
+                  "B. During a judo tournament.",
+                  "C. From a childhood illness.",
+                  "D. While climbing a mountain."
+            ],
+            "ans": 0,
+            "exp": "【出处：Paragraph 1】\"despite the fact that he had lost his left arm in a devastating car accident.\""
+      },
+      {
+            "q": "3. How long had the boy trained before asking why he had only learned one move?",
+            "opts": [
+                  "A. Three weeks.",
+                  "B. Three months.",
+                  "C. One year.",
+                  "D. Three years."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 2】\"after three months of training, the master had taught him only one move.\""
+      },
+      {
+            "q": "4. What does the Japanese word \"Sensei\" mean in the passage?",
+            "opts": [
+                  "A. Champion.",
+                  "B. Opponent.",
+                  "C. Teacher or coach.",
+                  "D. Referee."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 2 & 3】\"“Sensei,” the boy finally said... Not quite understanding, but believing in his teacher...\""
+      },
+      {
+            "q": "5. How did the boy perform in his first two matches of the tournament?",
+            "opts": [
+                  "A. He barely tied both matches.",
+                  "B. He easily won both matches.",
+                  "C. He lost the first and won the second.",
+                  "D. He withdrew because of an injury."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 4】\"Surprising himself, the boy easily won his first two matches.\""
+      },
+      {
+            "q": "6. What caused the boy's third opponent to lose?",
+            "opts": [
+                  "A. He fell asleep on the mat.",
+                  "B. He became impatient and charged.",
+                  "C. He broke the tournament rules.",
+                  "D. He dropped out due to fear."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 4】\"his opponent became impatient and charged; the boy deftly used his one move to win the match.\""
+      },
+      {
+            "q": "7. Why did the referee call a time-out during the finals?",
+            "opts": [
+                  "A. The match ran out of time.",
+                  "B. The referee was concerned that the boy might get hurt.",
+                  "C. The crowd was cheering too loudly.",
+                  "D. The bigger opponent requested a break."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 5】\"Concerned that the boy might get hurt, the referee called a time-out.\""
+      },
+      {
+            "q": "8. What critical mistake did the final opponent make after the match resumed?",
+            "opts": [
+                  "A. He argued with the referee.",
+                  "B. He stepped outside the ring.",
+                  "C. He dropped his guard.",
+                  "D. He tried to grab the sensei."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 6】\"Soon after the match resumed, his opponent made a critical mistake: He dropped his guard.\""
+      },
+      {
+            "q": "9. According to the sensei, what was the first reason the boy won?",
+            "opts": [
+                  "A. His opponents underestimated his speed.",
+                  "B. He had almost mastered one of the most difficult throws in all of judo.",
+                  "C. He trained longer than anyone else in the tournament.",
+                  "D. The referees favored him."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 7】\"First, you’ve almost mastered one of the most difficult throws in all of judo.\""
+      },
+      {
+            "q": "10. What is the only known defense against the move the boy mastered?",
+            "opts": [
+                  "A. Jumping backward quickly.",
+                  "B. Holding the boy's right shoulder.",
+                  "C. Grabbing the boy's left arm.",
+                  "D. Falling to the ground immediately."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 7】\"And second, the only known defense for that move is for your opponent to grab your left arm.\""
+      }
+]
+  }
+  ,{
+    id: 8,
+    num: "08",
+    title: "佩珀先生的海报与失踪磁铁",
+    enTitle: "Mr. Pepper's Poster & the Missing Magnet",
+    tag: "幽默",
+    words: 453,
+    summary: "佩珀先生在教员室贴上露营海报并粘了自己最爱的磁铁，不料下午磁铁失踪引发“抓罪犯”风波，最终从资深助教处得知竟是琼小姐开的玩笑。",
+    svg: `<svg viewBox="0 0 680 264" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="c8" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">
+          <path class="d-caret" d="M 3 1.2 L 7.5 5 L 3 8.8"/>
+        </marker>
+      </defs>
+      <rect class="d-node-step" x="20" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="108" y="52" text-anchor="middle" dominant-baseline="central">张贴露营海报</text>
+      <text class="d-t4" x="108" y="75" text-anchor="middle" dominant-baseline="central">顶部粘上最爱的磁铁</text>
+      <line class="d-edge" x1="204" y1="62" x2="244" y2="62" marker-end="url(#c8)"/>
+      <rect class="d-node-focal" x="252" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="340" y="52" text-anchor="middle" dominant-baseline="central">下午发现磁铁失踪</text>
+      <text class="d-t4" x="340" y="75" text-anchor="middle" dominant-baseline="central">三人已报名 · 怒喊被盗</text>
+      <line class="d-edge" x1="436" y1="62" x2="476" y2="62" marker-end="url(#c8)"/>
+      <rect class="d-node-store" x="484" y="24" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="572" y="52" text-anchor="middle" dominant-baseline="central">反复盘问斯密蒂</text>
+      <text class="d-t4" x="572" y="75" text-anchor="middle" dominant-baseline="central">称自己没见过树形磁铁</text>
+      <path class="d-edge" d="M 572 108 L 572 116 Q 572 132 556 132 L 124 132 Q 108 132 108 148 L 108 156" marker-end="url(#c8)"/>
+      <rect class="d-node-store" x="20" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="108" y="192" text-anchor="middle" dominant-baseline="central">百事通助教登场</text>
+      <text class="d-t4" x="108" y="215" text-anchor="middle" dominant-baseline="central">达克森太太会心一笑</text>
+      <line class="edge-arrow d-edge" x1="204" y1="202" x2="244" y2="202" marker-end="url(#c8)"/>
+      <rect class="d-node-focal" x="252" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="340" y="192" text-anchor="middle" dominant-baseline="central">揭晓真相：恶作剧</text>
+      <text class="d-t4" x="340" y="215" text-anchor="middle" dominant-baseline="central">琼小姐开的一个玩笑</text>
+      <line class="d-edge" x1="436" y1="202" x2="476" y2="202" marker-end="url(#c8)"/>
+      <rect class="d-node-step" x="484" y="164" width="176" height="76" rx="16"/>
+      <text class="d-t1" x="572" y="192" text-anchor="middle" dominant-baseline="central">暗下决心反击</text>
+      <text class="d-t4" x="572" y="215" text-anchor="middle" dominant-baseline="central">谁笑到最后谁笑得最好</text>
+    </svg>`,
+    paragraphs: [
+      {
+        en: "Mr. Pepper was very proud of his poster. He had spent hours making it look as appealing as possible. “Sign Up for the Great Tiger Camping Weekend!” it read. The poster went on to urge everyone who worked at Great Tiger College to participate in the first annual camping trip at the nearby Willow Bay Campground. At the bottom of the poster was a place to sign up for a reservation. At the top, Mr. Pepper had glued a Willow Bay Campground magnet. He collected magnets, and this was one of his favorites.",
+        zh: "佩珀先生对自己的海报非常自豪。他花了好几个小时，尽可能把海报做得吸引人。上面写着：“报名参加大虎露营周末！”海报接着呼吁在大虎学院工作的每一个人都参加在附近柳湾露营地举行的首届年度露营活动。海报底部留有报名预订的位置，顶部则被佩珀先生粘上了一枚柳湾露营地的磁铁。他喜欢收集磁铁，这是他最喜欢的收藏之一。"
+      },
+      {
+        en: "On Monday morning, Mr. Pepper tacked the poster to the bulletin board in the faculty room. On Monday afternoon, after the students had gone home, he checked the poster to see if anyone had signed up.",
+        zh: "周一早上，佩珀先生用大头针把海报钉在教员室的布告板上。周一下午，等学生们都回家后，他过去查看海报，看看有没有人报名。"
+      },
+      {
+        en: "“That’s good,” he said to himself. Mr. Smitty, Mrs. Plant, and Mr. Dee had already put their names on the list. “This is wonder ...,” Mr. Pepper noticed something at the top of the poster. Or to put it more accurately, he noticed that he could not notice something at the top of the poster. “Someone stole my magnet!” he roared.",
+        zh: "“太好了，”他自言自语道。斯密蒂先生、普兰特太太和迪先生已经把名字写在了名单上。“这真是太——”佩珀先生注意到了海报顶部的异样；或者说得更准确点，他发现海报顶部少了点东西。“有人偷了我的磁铁！”他咆哮道。"
+      },
+      {
+        en: "At that very moment, Mr. Smitty walked into the room. “Are you OK?” he asked. “No, I am NOT OK! My poster has been defaced, robbed, looted, attacked by some evil criminal!” “It looks the same as when I signed on,” Mr. Smitty remarked. “You didn’t see a magnet shaped like a tree with the name of the campground on it?” Mr. Pepper asked, pointing to the bare spot at the top of the poster. “No, I don’t remember seeing anything like that.”",
+        zh: "就在这时，斯密蒂先生走进了房间。“你还好吗？”他问道。“不，我一点都不好！我的海报被某个邪恶的罪犯破坏、洗劫、攻击了！”“它看起来跟我签名时一模一样啊，”斯密蒂先生说道。“你没看见一枚树形、上面写着露营地名字的磁铁吗？”佩珀先生指着海报顶部的空白处问道。“没有，我不记得见过那样的东西。”"
+      },
+      {
+        en: "“Are you sure?” “I’m sure.” “Are you certain you’re sure?” “I’m certain I’m sure.” “Are you positive you’re certain you’re sure?” “I’m definitely confident that I’m positive that I’m certain that I’m sure,” Mr. Smitty said. “At least I think so.” “I’m going to get to the bottom of this,” Mr. Pepper announced, “and find the criminal!”",
+        zh: "“你确定吗？”“我确定。”“你肯定你确定吗？”“我肯定我确定。”“你敢百分百保证你肯定你确定吗？”“我非常自信地保证，我肯定我确定，”斯密蒂先生说，“至少我是这么觉得的。”“我一定要把这件事查个水落石出，找出那个罪犯！”佩珀先生宣布道。"
+      },
+      {
+        en: "Mrs. Daxon, the senior teachers’ aide, walked into the room. “What’s this about a criminal?” she inquired. Mr. Smitty told Mrs. Daxon what had happened. She looked at Mr. Pepper and smiled a knowing smile. “You know something,” he said. “You always know everything that’s going on around here.” “That is true,” she conceded. “I can’t divulge my sources, but I know exactly what happened to your magnet.” Mr. Pepper didn’t speak a word, but his eyes said, “Please, please tell me!” Mrs. Daxon whispered, “My very reliable sources tell me that Miss Joan thought it would be a funny joke to play on you.”",
+        zh: "资深助教达克森太太走进了房间。“什么罪犯不罪犯的？”她问道。斯密蒂先生把事情的经过告诉了达克森太太。她看着佩珀先生，会心地笑了笑。“你知道点什么，”他说，“这一带发生的所有事情你总是了如指掌。”“确实如此，”她承认道，“我不能泄露我的消息来源，但我确切知道你的磁铁怎么了。”佩珀先生一句话也没说，但眼神里写满了：“求你了，快告诉我吧！”达克森太太低声说：“我非常可靠的消息来源告诉我，琼小姐觉得跟你开个这样的玩笑会很有趣。”"
+      },
+      {
+        en: "“Funny!” Mr. Pepper stated with a wild look in his eyes. “Well, he who laughs last, laughs best!”",
+        zh: "“有趣！”佩珀先生瞪大了眼睛说道，“哼，谁笑到最后，谁才笑得最好！”"
+      }
+    ],
+    vocab: [
+      { word: "appealing", pos: "adj.", zh: "吸引人的" },
+      { word: "annual", pos: "adj.", zh: "一年一次的" },
+      { word: "reservation", pos: "n.", zh: "预订" },
+      { word: "tacked", pos: "v.", zh: "用大头针钉住" },
+      { word: "bulletin board", pos: "n.", zh: "布告板" },
+      { word: "roared", pos: "v.", zh: "咆哮" },
+      { word: "defaced", pos: "v.", zh: "破坏……的外观" },
+      { word: "positive", pos: "adj.", zh: "肯定的；确信的" },
+      { word: "get to the bottom of", pos: "phr.", zh: "弄清……的真相" },
+      { word: "conceded", pos: "v.", zh: "承认" },
+      { word: "divulge", pos: "v.", zh: "泄露" },
+      { word: "get even with", pos: "phr.", zh: "报复；和某人算账" }
+    ],
+    quiz: [
+      {
+            "q": "1. Mr. Pepper’s poster was a kind of ______.",
+            "opts": [
+                  "A. story",
+                  "B. photograph",
+                  "C. advertisement",
+                  "D. poem"
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 1】\"“Sign Up for the Great Tiger Camping Weekend!” it read. The poster went on to urge everyone who worked at Great Tiger College to participate...\""
+      },
+      {
+            "q": "2. The camping trip would NOT be ______.",
+            "opts": [
+                  "A. fun",
+                  "B. on a weekend",
+                  "C. expensive",
+                  "D. very far away"
+            ],
+            "ans": 3,
+            "exp": "【出处：Paragraph 1】\"the first annual camping trip at the nearby Willow Bay Campground.\" (\"nearby\" means not very far away.)"
+      },
+      {
+            "q": "3. How did Mr. Pepper feel about the magnet being gone?",
+            "opts": [
+                  "A. He thought it was funny.",
+                  "B. He felt very angry.",
+                  "C. It made him hungry.",
+                  "D. It made him feel very lonely."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 3 & 4】\"“Someone stole my magnet!” he roared.\" / \"No, I am NOT OK! My poster has been defaced, robbed, looted...\""
+      },
+      {
+            "q": "4. Which is probably TRUE about Mrs. Daxon?",
+            "opts": [
+                  "A. She is mean.",
+                  "B. No one likes to talk to her.",
+                  "C. She is younger than the other aides.",
+                  "D. It is hard to keep a secret from her."
+            ],
+            "ans": 3,
+            "exp": "【出处：Paragraph 6】\"“You always know everything that’s going on around here.” “That is true,” she conceded.\""
+      },
+      {
+            "q": "5. Mr. Pepper probably intends to ______.",
+            "opts": [
+                  "A. immediately take down his poster",
+                  "B. tell Miss Joan that she has a great sense of humor",
+                  "C. get even with Miss Joan",
+                  "D. change his mind about going camping"
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 7】\"Mr. Pepper stated with a wild look in his eyes. “Well, he who laughs last, laughs best!”\""
+      },
+      {
+            "q": "6. Where did Mr. Pepper put up his camping poster?",
+            "opts": [
+                  "A. On the front door of the college.",
+                  "B. On the bulletin board in the faculty room.",
+                  "C. Inside the student cafeteria.",
+                  "D. On Mrs. Daxon's desk."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 2】\"Mr. Pepper tacked the poster to the bulletin board in the faculty room.\""
+      },
+      {
+            "q": "7. What did Mr. Pepper glue at the top of the poster?",
+            "opts": [
+                  "A. A photograph of a tiger.",
+                  "B. A Willow Bay Campground magnet.",
+                  "C. A list of camping rules.",
+                  "D. A reservation receipt."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 1】\"At the top, Mr. Pepper had glued a Willow Bay Campground magnet.\""
+      },
+      {
+            "q": "8. Who had already signed up on the camping list by Monday afternoon?",
+            "opts": [
+                  "A. Miss Joan and Mrs. Daxon.",
+                  "B. Mr. Smitty, Mrs. Plant, and Mr. Dee.",
+                  "C. Only Mr. Smitty.",
+                  "D. Nobody had signed up yet."
+            ],
+            "ans": 1,
+            "exp": "【出处：Paragraph 3】\"Mr. Smitty, Mrs. Plant, and Mr. Dee had already put their names on the list.\""
+      },
+      {
+            "q": "9. What shape was Mr. Pepper's missing magnet?",
+            "opts": [
+                  "A. Shaped like a tiger.",
+                  "B. Shaped like a tent.",
+                  "C. Shaped like a tree.",
+                  "D. Shaped like a fish."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 4】\"a magnet shaped like a tree with the name of the campground on it\""
+      },
+      {
+            "q": "10. Who took Mr. Pepper's magnet as a joke?",
+            "opts": [
+                  "A. Mr. Smitty.",
+                  "B. Mrs. Plant.",
+                  "C. Miss Joan.",
+                  "D. Mr. Dee."
+            ],
+            "ans": 2,
+            "exp": "【出处：Paragraph 6】\"My very reliable sources tell me that Miss Joan thought it would be a funny joke to play on you.\""
+      }
+]
+  }
+];
+
+const STORAGE_KEY = "english_passages_hub_v1";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {
+    statuses: {},     // id -> 'new' | 'review' | 'mastered'
+    notes: {},        // id -> string
+    quizAnswers: {},  // "id-qIdx" -> chosenIdx
+    theme: "light"
+  };
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let currentView = "passage"; // 'passage' | 'vocab_all'
+let currentId = 1;
+let currentTab = "read";     // 'read' | 'quiz' | 'vocab' | 'notes'
+let openParas = {};          // "id-pIdx" -> boolean
+let showDiagram = true;
+let showVocabHL = true;
+let examMode = false;
+let speechRate = 1.0;
+let vocabRevealed = {};      // key -> boolean
+let vocabSearch = "";
+let toastTimer = null;
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme || "light");
+  const btn = document.getElementById("themeBtn");
+  btn.textContent = state.theme === "dark" ? "☀️ 浅色" : "🌙 深色";
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function highlightText(text, vocabList) {
+  if (!showVocabHL || examMode) return escapeHTML(text);
+  let safe = escapeHTML(text);
+  const sorted = [...vocabList].sort((a, b) => b.word.length - a.word.length);
+  const placeholders = [];
+  sorted.forEach(item => {
+    const re = new RegExp(`\\b(${escapeRegExp(item.word)})\\b`, "gi");
+    safe = safe.replace(re, (match) => {
+      const idx = placeholders.length;
+      placeholders.push(`<span class="kw" data-word="${escapeHTML(item.word)}" data-zh="${escapeHTML(item.zh)}" data-pos="${escapeHTML(item.pos)}">${match}</span>`);
+      return `__KW_${idx}__`;
+    });
+  });
+  placeholders.forEach((html, idx) => {
+    safe = safe.replace(`__KW_${idx}__`, html);
+  });
+  return safe;
+}
+
+function escapeHTML(str) {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function statusBadge(status) {
+  if (status === "mastered") return `<span class="badge badge-mastered">已掌握</span>`;
+  if (status === "review") return `<span class="badge badge-review">复习中</span>`;
+  return `<span class="badge badge-new">未读</span>`;
+}
+
+function updateProgress() {
+  const masteredCount = PASSAGES.filter(p => state.statuses[p.id] === "mastered").length;
+  document.getElementById("progressText").textContent = `${masteredCount} / ${PASSAGES.length} 已掌握`;
+  document.getElementById("progressFill").style.width = `${Math.round((masteredCount / PASSAGES.length) * 100)}%`;
+}
+
+function renderSidebar() {
+  const list = document.getElementById("passageList");
+  list.innerHTML = PASSAGES.map(p => {
+    const st = state.statuses[p.id] || "new";
+    const active = currentView === "passage" && currentId === p.id ? "active" : "";
+    return `
+      <button class="nav-item ${active}" data-id="${p.id}">
+        <div class="nav-item-top">
+          <span class="nav-item-num">PASSAGE ${p.num} · ${p.tag}</span>
+          ${statusBadge(st)}
+        </div>
+        <div class="nav-item-title">${p.title}</div>
+        <div class="nav-item-meta">
+          <span>${p.words} 词 · ${p.paragraphs.length} 段</span>
+          <span>${p.quiz.length} 题</span>
+        </div>
+      </button>
+    `;
+  }).join("");
+
+  list.querySelectorAll(".nav-item").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentView = "passage";
+      currentId = Number(btn.dataset.id);
+      closeSidebar();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+  updateProgress();
+}
+
+function speakText(text) {
+  if (!("speechSynthesis" in window)) {
+    showToast("当前浏览器不支持语音朗读");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "en-US";
+  utter.rate = speechRate;
+  window.speechSynthesis.speak(utter);
+}
+
+function renderPassageView() {
+  const p = PASSAGES.find(x => x.id === currentId);
+  const st = state.statuses[p.id] || "new";
+  document.getElementById("topbarTitle").textContent = `Passage ${p.num} · ${p.title}`;
+
+  const examBtn = document.getElementById("examModeBtn");
+  examBtn.className = examMode ? "btn btn-warn btn-sm" : "btn btn-soft btn-sm";
+  examBtn.textContent = examMode ? "🚪 退出考场盲测" : "🎯 考场盲测模式";
+
+  let tabContent = "";
+
+  if (currentTab === "read") {
+    const allOpen = p.paragraphs.every((_, i) => openParas[`${p.id}-${i}`]);
+    const parasHtml = p.paragraphs.map((para, i) => {
+      const key = `${p.id}-${i}`;
+      const isOpen = !!openParas[key] && !examMode;
+      return `
+        <article class="para-card ${examMode || !showVocabHL ? "hide-vocab" : ""}">
+          <div class="para-top">
+            <span class="para-index">Paragraph ${i + 1}</span>
+            <button class="btn btn-soft btn-sm speak-btn" data-pidx="${i}" title="朗读本段英文">🔊 朗读</button>
+          </div>
+          <p class="para-en">${highlightText(para.en, p.vocab)}</p>
+          <div class="para-controls">
+            <button class="trans-toggle ${isOpen ? "open" : ""}" data-key="${key}">
+              <span class="chevron">▸</span>
+              <span>${isOpen ? "收起本段翻译" : "展开本段翻译"}</span>
+            </button>
+          </div>
+          <div class="para-zh ${isOpen ? "open" : ""}">${escapeHTML(para.zh)}</div>
+        </article>
+      `;
+    }).join("");
+
+    tabContent = `
+      <div class="reading-toolbar">
+        <div class="toolbar-group">
+          <button class="btn btn-soft btn-sm" id="toggleAllTransBtn">${allOpen ? "▲ 全部收起翻译" : "▼ 全部展开翻译"}</button>
+          <button class="btn ${showDiagram && !examMode ? "btn-active" : "btn-soft"} btn-sm" id="toggleDiagramBtn">🧭 脉络图</button>
+          <button class="btn ${showVocabHL && !examMode ? "btn-active" : "btn-soft"} btn-sm" id="toggleVocabHLBtn">✨ 高亮生词</button>
+        </div>
+        <div class="toolbar-group">
+          <label style="font-size:12px;color:var(--text-secondary);">语速</label>
+          <select class="speed-select" id="speedSelect">
+            <option value="0.8" ${speechRate === 0.8 ? "selected" : ""}>0.8x 慢速</option>
+            <option value="1" ${speechRate === 1 ? "selected" : ""}>1.0x 正常</option>
+            <option value="1.2" ${speechRate === 1.2 ? "selected" : ""}>1.2x 稍快</option>
+          </select>
+          <button class="btn btn-soft btn-sm" id="stopSpeakBtn">⏹ 停止</button>
+        </div>
+      </div>
+
+      ${showDiagram && !examMode ? `
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <span class="diagram-label">📊 文章脉络可视化</span>
+            <span style="font-size:12px;color:var(--text-muted);">${escapeHTML(p.summary)}</span>
+          </div>
+          ${p.svg}
+        </div>
+      ` : ""}
+
+      ${examMode ? `
+        <div style="margin-bottom:14px;padding:10px 14px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:13px;font-weight:600;">
+          已开启考场盲测模式：翻译、脉络图与生词高亮已隐藏，模拟真实考试阅读环境。
+        </div>
+      ` : ""}
+
+      ${parasHtml}
+    `;
+  } else if (currentTab === "quiz") {
+    const score = p.quiz.reduce((acc, q, qi) => acc + (state.quizAnswers[`${p.id}-${qi}`] === q.ans ? 1 : 0), 0);
+    const answeredCount = p.quiz.filter((_, qi) => state.quizAnswers[`${p.id}-${qi}`] !== undefined).length;
+    const quizHtml = p.quiz.map((q, qi) => {
+      const aKey = `${p.id}-${qi}`;
+      const chosen = state.quizAnswers[aKey];
+      const isAnswered = chosen !== undefined;
+      return `
+        <div class="quiz-item">
+          <div class="quiz-q">${escapeHTML(q.q)}</div>
+          <div class="quiz-opts">
+            ${q.opts.map((opt, oi) => {
+              let cls = "quiz-opt";
+              if (isAnswered) {
+                if (oi === q.ans) cls += " correct";
+                else if (oi === chosen) cls += " wrong";
+              }
+              return `<button class="${cls}" data-qkey="${aKey}" data-oi="${oi}" ${isAnswered ? "disabled" : ""}><span>${escapeHTML(opt)}</span></button>`;
+            }).join("")}
+          </div>
+          ${isAnswered ? `<div class="quiz-exp"><strong>${chosen === q.ans ? "✅ 回答正确！" : "❌ 回答有误。"}</strong> ${escapeHTML(q.exp)}</div>` : ""}
+        </div>
+      `;
+    }).join("");
+
+    tabContent = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+        <div style="font-size:14px;color:var(--text-secondary);">
+          已作答 <strong>${answeredCount} / ${p.quiz.length}</strong> · 得分 <strong>${score} / ${p.quiz.length}</strong>
+        </div>
+        <button class="btn btn-soft btn-sm" id="resetQuizBtn">↺ 重做本篇题目</button>
+      </div>
+      ${quizHtml}
+    `;
+  } else if (currentTab === "vocab") {
+    const cardsHtml = p.vocab.map((v, vi) => {
+      const vKey = `${p.id}-${vi}`;
+      const rev = !!vocabRevealed[vKey];
+      return `
+        <div class="vocab-card ${rev ? "revealed" : ""}" data-vkey="${vKey}">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <span class="vocab-word">${escapeHTML(v.word)}</span>
+            <span class="vocab-pos">${escapeHTML(v.pos)}</span>
+          </div>
+          ${rev ? `<div class="vocab-zh">${escapeHTML(v.zh)}</div>` : `<div class="vocab-hint">点击查看释义</div>`}
+        </div>
+      `;
+    }).join("");
+
+    tabContent = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:13.5px;color:var(--text-secondary);">共 ${p.vocab.length} 个核心词汇/短语，点击卡片翻面自测</span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-soft btn-sm" id="revealAllVocabBtn">👁 全部显示释义</button>
+          <button class="btn btn-soft btn-sm" id="hideAllVocabBtn">🙈 全部遮住自测</button>
+        </div>
+      </div>
+      <div class="vocab-grid">${cardsHtml}</div>
+    `;
+  } else if (currentTab === "notes") {
+    tabContent = `
+      <div style="margin-bottom:10px;font-size:13.5px;color:var(--text-secondary);">
+        记录本篇的易错题、语法难点或长难句解析（自动保存于本地浏览器）：
+      </div>
+      <textarea class="note-area" id="noteArea" placeholder="例如：第 17 题要注意时间先后顺序，先听到消息再注意到减速……">${escapeHTML(state.notes[p.id] || "")}</textarea>
+      <div style="margin-top:8px;font-size:12px;color:var(--text-muted);" id="noteSavedHint">输入后将自动保存</div>
+    `;
+  }
+
+  const prevP = PASSAGES.find(x => x.id === p.id - 1);
+  const nextP = PASSAGES.find(x => x.id === p.id + 1);
+
+  document.getElementById("mainContent").innerHTML = `
+    <div class="card">
+      <div class="article-hero">
+        <div>
+          <div class="article-tags">
+            <span class="badge badge-tag">Passage ${p.num}</span>
+            <span class="badge badge-new">${p.tag}</span>
+            <span class="badge badge-new">${p.words} 词</span>
+            ${statusBadge(st)}
+          </div>
+          <h1 class="article-title">${escapeHTML(p.title)}</h1>
+          <div class="article-en-title">${escapeHTML(p.enTitle)}</div>
+        </div>
+        <div class="status-group">
+          <button class="btn ${st === "review" ? "btn-warn" : "btn-soft"} btn-sm" data-set-status="review">🔖 重点复习</button>
+          <button class="btn ${st === "mastered" ? "btn-success" : "btn-soft"} btn-sm" data-set-status="mastered">✅ 已掌握</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab-btn ${currentTab === "read" ? "active" : ""}" data-tab="read">📖 精读与翻译</button>
+        <button class="tab-btn ${currentTab === "quiz" ? "active" : ""}" data-tab="quiz">📝 真题自测 (${p.quiz.length})</button>
+        <button class="tab-btn ${currentTab === "vocab" ? "active" : ""}" data-tab="vocab">💡 词汇卡片 (${p.vocab.length})</button>
+        <button class="tab-btn ${currentTab === "notes" ? "active" : ""}" data-tab="notes">✍️ 备考笔记</button>
+      </div>
+      ${tabContent}
+    </div>
+
+    <div class="article-footer">
+      <div>${prevP ? `<button class="btn btn-soft" id="prevBtn">← 上一篇：${escapeHTML(prevP.title)}</button>` : ""}</div>
+      <div>${nextP ? `<button class="btn btn-primary" id="nextBtn">下一篇：${escapeHTML(nextP.title)} →</button>` : `<button class="btn btn-primary" id="randomNextBtn">🎲 随机再抽一篇</button>`}</div>
+    </div>
+  `;
+
+  bindPassageEvents(p);
+}
+
+function bindPassageEvents(p) {
+  document.querySelectorAll("[data-set-status]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.setStatus;
+      state.statuses[p.id] = state.statuses[p.id] === target ? "new" : target;
+      saveState();
+      render();
+    });
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentTab = btn.dataset.tab;
+      renderPassageView();
+    });
+  });
+
+  if (currentTab === "read") {
+    document.querySelectorAll(".trans-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (examMode) {
+          showToast("考场盲测模式下已锁定翻译，退出盲测后可查看");
+          return;
+        }
+        const key = btn.dataset.key;
+        openParas[key] = !openParas[key];
+        renderPassageView();
+      });
+    });
+
+    document.querySelectorAll(".speak-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.pidx);
+        speakText(p.paragraphs[idx].en);
+      });
+    });
+
+    document.querySelectorAll(".kw").forEach(el => {
+      el.addEventListener("click", () => {
+        if (examMode || !showVocabHL) return;
+        showToast(`${el.dataset.word} (${el.dataset.pos})：${el.dataset.zh}`);
+      });
+    });
+
+    const toggleAll = document.getElementById("toggleAllTransBtn");
+    if (toggleAll) {
+      toggleAll.addEventListener("click", () => {
+        if (examMode) {
+          showToast("请先退出考场盲测模式");
+          return;
+        }
+        const allOpen = p.paragraphs.every((_, i) => openParas[`${p.id}-${i}`]);
+        p.paragraphs.forEach((_, i) => { openParas[`${p.id}-${i}`] = !allOpen; });
+        renderPassageView();
+      });
+    }
+
+    const toggleDiagram = document.getElementById("toggleDiagramBtn");
+    if (toggleDiagram) {
+      toggleDiagram.addEventListener("click", () => {
+        if (examMode) { showToast("请先退出考场盲测模式"); return; }
+        showDiagram = !showDiagram;
+        renderPassageView();
+      });
+    }
+
+    const toggleHL = document.getElementById("toggleVocabHLBtn");
+    if (toggleHL) {
+      toggleHL.addEventListener("click", () => {
+        if (examMode) { showToast("请先退出考场盲测模式"); return; }
+        showVocabHL = !showVocabHL;
+        renderPassageView();
+      });
+    }
+
+    const speedSel = document.getElementById("speedSelect");
+    if (speedSel) {
+      speedSel.addEventListener("change", (e) => {
+        speechRate = parseFloat(e.target.value);
+      });
+    }
+
+    const stopBtn = document.getElementById("stopSpeakBtn");
+    if (stopBtn) {
+      stopBtn.addEventListener("click", () => {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      });
+    }
+  }
+
+  if (currentTab === "quiz") {
+    document.querySelectorAll(".quiz-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.quizAnswers[btn.dataset.qkey] = Number(btn.dataset.oi);
+        saveState();
+        renderPassageView();
+      });
+    });
+
+    const resetBtn = document.getElementById("resetQuizBtn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        p.quiz.forEach((_, qi) => { delete state.quizAnswers[`${p.id}-${qi}`]; });
+        saveState();
+        renderPassageView();
+      });
+    }
+  }
+
+  if (currentTab === "vocab") {
+    document.querySelectorAll(".vocab-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const k = card.dataset.vkey;
+        vocabRevealed[k] = !vocabRevealed[k];
+        renderPassageView();
+      });
+    });
+
+    const revAll = document.getElementById("revealAllVocabBtn");
+    if (revAll) {
+      revAll.addEventListener("click", () => {
+        p.vocab.forEach((_, vi) => { vocabRevealed[`${p.id}-${vi}`] = true; });
+        renderPassageView();
+      });
+    }
+
+    const hideAll = document.getElementById("hideAllVocabBtn");
+    if (hideAll) {
+      hideAll.addEventListener("click", () => {
+        p.vocab.forEach((_, vi) => { vocabRevealed[`${p.id}-${vi}`] = false; });
+        renderPassageView();
+      });
+    }
+  }
+
+  if (currentTab === "notes") {
+    const area = document.getElementById("noteArea");
+    const hint = document.getElementById("noteSavedHint");
+    area.addEventListener("input", () => {
+      state.notes[p.id] = area.value;
+      saveState();
+      hint.textContent = "已自动保存 ✓";
+    });
+  }
+
+  const prevBtn = document.getElementById("prevBtn");
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      currentId = p.id - 1;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  const nextBtn = document.getElementById("nextBtn");
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      currentId = p.id + 1;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  const rnBtn = document.getElementById("randomNextBtn");
+  if (rnBtn) rnBtn.addEventListener("click", drawRandomPassage);
+}
+
+function renderAllVocabView() {
+  document.getElementById("topbarTitle").textContent = "📚 8 篇核心词汇总表";
+  const all = [];
+  PASSAGES.forEach(p => {
+    p.vocab.forEach((v, vi) => {
+      all.push({ ...v, pid: p.id, pnum: p.num, ptitle: p.title, key: `all-${p.id}-${vi}` });
+    });
+  });
+
+  const q = vocabSearch.trim().toLowerCase();
+  const filtered = q ? all.filter(v => v.word.toLowerCase().includes(q) || v.zh.toLowerCase().includes(q) || v.ptitle.includes(q)) : all;
+
+  document.getElementById("mainContent").innerHTML = `
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+        <div>
+          <h1 class="article-title" style="font-size:20px;margin:0;">全部核心词汇速查（共 ${all.length} 词）</h1>
+          <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">点击卡片翻面自测，或搜索单词/中文快速定位</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="text" class="search-input" id="vocabSearchInput" placeholder="搜索英文、中文或文章名…" value="${escapeHTML(vocabSearch)}">
+          <button class="btn btn-soft btn-sm" id="allRevealBtn">👁 全部显示</button>
+          <button class="btn btn-soft btn-sm" id="allHideBtn">🙈 全部遮住</button>
+        </div>
+      </div>
+      <div class="vocab-grid">
+        ${filtered.map(v => {
+          const rev = !!vocabRevealed[v.key];
+          return `
+            <div class="vocab-card ${rev ? "revealed" : ""}" data-vkey="${v.key}">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                <span class="vocab-word">${escapeHTML(v.word)}</span>
+                <span class="vocab-pos">${escapeHTML(v.pos)}</span>
+              </div>
+              ${rev ? `<div class="vocab-zh">${escapeHTML(v.zh)}</div>` : `<div class="vocab-hint">点击查看释义</div>`}
+              <div class="vocab-src">来自 Passage ${v.pnum} · ${escapeHTML(v.ptitle)}</div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `;
+
+  const input = document.getElementById("vocabSearchInput");
+  input.addEventListener("input", (e) => {
+    vocabSearch = e.target.value;
+    const pos = input.selectionStart;
+    renderAllVocabView();
+    const newInput = document.getElementById("vocabSearchInput");
+    newInput.focus();
+    newInput.setSelectionRange(pos, pos);
+  });
+
+  document.querySelectorAll(".vocab-card").forEach(card => {
+    card.addEventListener("click", () => {
+      const k = card.dataset.vkey;
+      vocabRevealed[k] = !vocabRevealed[k];
+      renderAllVocabView();
+    });
+  });
+
+  document.getElementById("allRevealBtn").addEventListener("click", () => {
+    filtered.forEach(v => { vocabRevealed[v.key] = true; });
+    renderAllVocabView();
+  });
+
+  document.getElementById("allHideBtn").addEventListener("click", () => {
+    filtered.forEach(v => { vocabRevealed[v.key] = false; });
+    renderAllVocabView();
+  });
+}
+
+function drawRandomPassage() {
+  const unmastered = PASSAGES.filter(p => state.statuses[p.id] !== "mastered");
+  const pool = unmastered.length > 0 ? unmastered : PASSAGES;
+  let candidates = pool.filter(p => p.id !== currentId);
+  if (candidates.length === 0) candidates = pool;
+  const pick = candidates[Math.floor(Math.random() * candidates.length)];
+  currentView = "passage";
+  currentId = pick.id;
+  currentTab = "read";
+  closeSidebar();
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  showToast(`🎲 已为你抽中 Passage ${pick.num}：${pick.title}`);
+}
+
+function openSidebar() {
+  document.getElementById("sidebar").classList.add("open");
+  document.getElementById("overlay").classList.add("show");
+}
+
+function closeSidebar() {
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+}
+
+function render() {
+  renderSidebar();
+  if (currentView === "vocab_all") renderAllVocabView();
+  else renderPassageView();
+}
+
+document.getElementById("menuBtn").addEventListener("click", openSidebar);
+document.getElementById("overlay").addEventListener("click", closeSidebar);
+document.getElementById("randomBtn").addEventListener("click", drawRandomPassage);
+document.getElementById("allVocabBtn").addEventListener("click", () => {
+  currentView = "vocab_all";
+  closeSidebar();
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+document.getElementById("examModeBtn").addEventListener("click", () => {
+  examMode = !examMode;
+  if (currentView === "passage") renderPassageView();
+  showToast(examMode ? "已进入考场盲测模式" : "已退出考场盲测模式");
+});
+document.getElementById("themeBtn").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  saveState();
+  applyTheme();
+});
+
+applyTheme();
+render();
+</script>
+</body>
+</html>
